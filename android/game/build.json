@@ -5,12 +5,16 @@
     "edition: the tag the lifter's call-protocol summary and x87 plan carry.",
     "wraps: lifted bodies the game layer wraps ({\"sub_XXXXXXXX\": \"what and why\"}); same_unit_wraps: those whose callers may share a unit.",
     "optnone_lines / optnone_default: bodies longer than this many lines compile without optimisation.",
-    "x87_slot_modules: lifted modules whose x87 stack goes into C locals (leave empty until proven)."
+    "x87_slot_modules: lifted modules whose x87 stack goes into C locals (leave empty until proven).",
+    "optnone_lines: the old MSVC runtimes keep data in .text that decodes as thousands of bodies; clang takes hours on them at -O2 (as in the Arkham City port)."
   ],
   "library": "arkhamasylum",
   "apk": "arkhamasylum.apk",
   "edition": "arkhamasylum",
-  "optnone_lines": {},
+  "optnone_lines": {
+    "msvcr80": 3000,
+    "msvcp80": 3000
+  },
   "optnone_default": 12000,
   "x87_slot_modules": [],
   "wraps": {},

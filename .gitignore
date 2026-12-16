@@ -16,3 +16,5 @@ __pycache__/
 *.class
 *.dex
 *.log
+# Function catalogs: derived from the game analysis.
+config/*.functions.json

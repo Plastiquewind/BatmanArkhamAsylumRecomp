@@ -4,8 +4,13 @@
 #include "port_game.h"
 
 /* System DLLs the game imports that the host answers without a file (besides the host's own list in pe.c). */
-const char *const port_game_pseudo_dlls[] = { "" };
-const size_t port_game_pseudo_dll_count = 0;
+/* Imports the host answers itself that are not in its own list: Steam and D3DX (the executable), the session, fault
+ * report, DPAPI and GDI+ calls of the executable (GDI+ only for screenshots), and msvcrt's _getdrives, which the
+ * VC80 runtime imports. */
+const char *const port_game_pseudo_dlls[] = {
+    "steam_api.dll", "d3dx9_43.dll", "wtsapi32.dll", "faultrep.dll", "crypt32.dll", "gdiplus.dll", "msvcrt.dll",
+};
+const size_t port_game_pseudo_dll_count = sizeof port_game_pseudo_dlls / sizeof port_game_pseudo_dlls[0];
 
 /* Imports of one DLL answered by another, e.g. {"msvcr80.dll", "msvcr90.dll"}. */
 const port_dll_alias port_game_dll_aliases[] = { {"", ""} };

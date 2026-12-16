@@ -1,0 +1,177 @@
+{
+ "schema_version": 1,
+ "main_module": "Binaries/ShippingPC-BmGame.exe",
+ "modules": [
+  {
+   "path": "Binaries/ShippingPC-BmGame.exe",
+   "size": 38758728,
+   "sha256": "4dac1f5e2ac6710b7378fdce74601f616f4753e3756cb5fda63c7519cc2eb028",
+   "machine": "0x14c",
+   "image_base": "0x400000",
+   "entry_point": "0x1a3826f",
+   "image_size": 40579072
+  },
+  {
+   "path": "msvcr80.dll",
+   "size": 626688,
+   "sha256": "02bdde38e4c6bd795a092d496b8d6060cdbe71e22ef4d7a204e3050c1be44fa9",
+   "machine": "0x14c",
+   "image_base": "0x78130000",
+   "entry_point": "0x7813232b",
+   "image_size": 634880
+  },
+  {
+   "path": "msvcp80.dll",
+   "size": 548864,
+   "sha256": "2026f3c4f830dff6883b88e2647272a52a132f25eb42c0d423e36b3f65a94d08",
+   "machine": "0x14c",
+   "image_base": "0x7c420000",
+   "entry_point": "0x7c450b1e",
+   "image_size": 552960
+  },
+  {
+   "path": "Binaries/wxmsw28u_vc_custom.dll",
+   "size": 1307968,
+   "sha256": "30f97699b5e5e8b6fc039ea3b3c3739f954d825e80377d2962ff4caeb3e753c6",
+   "machine": "0x14c",
+   "image_base": "0x10000000",
+   "entry_point": "0x100a0b3d",
+   "image_size": 1318912
+  },
+  {
+   "path": "Binaries/wxmsw28u_core_vc_custom.dll",
+   "size": 3036480,
+   "sha256": "788880ed55a4d1e227a73afeddce316f124ee6de37f88d3e126c8c721ea2f107",
+   "machine": "0x14c",
+   "image_base": "0x10000000",
+   "entry_point": "0x1015b023",
+   "image_size": 3190784
+  },
+  {
+   "path": "Binaries/wxmsw28u_adv_vc_custom.dll",
+   "size": 730432,
+   "sha256": "29da87c727c53580e336696c949c923147c429f0a63dae514428d217490848a6",
+   "machine": "0x14c",
+   "image_base": "0x10000000",
+   "entry_point": "0x100438c3",
+   "image_size": 733184
+  },
+  {
+   "path": "Binaries/wxmsw28u_aui_vc_custom.dll",
+   "size": 292160,
+   "sha256": "a49c2294c7838ff3ed1858943f6d130a52fefe4f9e2a90c80245104c0307905e",
+   "machine": "0x14c",
+   "image_base": "0x10000000",
+   "entry_point": "0x1001dd5f",
+   "image_size": 290816
+  },
+  {
+   "path": "Binaries/wxmsw28u_html_vc_custom.dll",
+   "size": 513344,
+   "sha256": "0ed9e4fbf92494959cf6ee0c34266019f0b8d34df9a3336c9e40007215852582",
+   "machine": "0x14c",
+   "image_base": "0x10000000",
+   "entry_point": "0x1002f419",
+   "image_size": 507904
+  },
+  {
+   "path": "Binaries/wxmsw28u_xml_vc_custom.dll",
+   "size": 144704,
+   "sha256": "724ec21d7fb029e48020fac0411537533e66fd0e05c161d2f9c87fa914e8070d",
+   "machine": "0x14c",
+   "image_base": "0x10000000",
+   "entry_point": "0x100178a8",
+   "image_size": 139264
+  },
+  {
+   "path": "Binaries/wxmsw28u_xrc_vc_custom.dll",
+   "size": 546112,
+   "sha256": "832635ad834e00eb872435a271265efaa414ec2444509a3eb787f3eeed219f3e",
+   "machine": "0x14c",
+   "image_base": "0x10000000",
+   "entry_point": "0x10027c58",
+   "image_size": 548864
+  },
+  {
+   "path": "Binaries/NxCooking.dll",
+   "size": 1008960,
+   "sha256": "b40a9122d860f92b8811dab5d08b0f69756a4b29a5fb0b8bc60da4df099f7a5b",
+   "machine": "0x14c",
+   "image_base": "0x10000000",
+   "entry_point": "0x1009d89e",
+   "image_size": 1028096
+  },
+  {
+   "path": "Binaries/PhysXExtensions.dll",
+   "size": 169280,
+   "sha256": "5dc4341dc8956df09c0e733b502b27da227c4326ae77771a6c302457db80e469",
+   "machine": "0x14c",
+   "image_base": "0x10000000",
+   "entry_point": "0x1000e6ca",
+   "image_size": 172032
+  },
+  {
+   "path": "Binaries/APEX_release.dll",
+   "size": 525632,
+   "sha256": "9f38bf619ba23deb576339e4dbb1b985c937819772f48192c5b8c5b5a46f539c",
+   "machine": "0x14c",
+   "image_base": "0x10000000",
+   "entry_point": "0x10068d5e",
+   "image_size": 520192
+  },
+  {
+   "path": "PhysXLoader.dll",
+   "size": 70936,
+   "sha256": "742e72bcd1df84532d2824159331791d4a4b14827a8e16816647e9dba736c273",
+   "machine": "0x14c",
+   "image_base": "0x10000000",
+   "entry_point": "0x10001baa",
+   "image_size": 73728
+  },
+  {
+   "path": "PhysXCore.dll",
+   "size": 4543768,
+   "sha256": "d5412a1f9771eb3723b3b2f2a48127aac735c91de6c0ab0785ae8a8031ec0e1c",
+   "machine": "0x14c",
+   "image_base": "0x10000000",
+   "entry_point": "0x102e8bbf",
+   "image_size": 4632576
+  },
+  {
+   "path": "physxcudart_20.dll",
+   "size": 197912,
+   "sha256": "e7b1965ab2ba441c2f4040f6203c10e7d9f02bfbb794a25d2a022d95b6f01c70",
+   "machine": "0x14c",
+   "image_base": "0x10000000",
+   "entry_point": "0x10017a4f",
+   "image_size": 192512
+  },
+  {
+   "path": "PhysXDevice.dll",
+   "size": 23320,
+   "sha256": "9420b5117c7a26fb69878b0842d42884520f74f2c590ad259ef23c71652a750b",
+   "machine": "0x14c",
+   "image_base": "0x10000000",
+   "entry_point": "0x10002333",
+   "image_size": 32768
+  },
+  {
+   "path": "Binaries/libresample.dll",
+   "size": 70976,
+   "sha256": "052bcc01bcb797f6d0c5e0018795c2f813178c841e7d12947093da58fa2aff2f",
+   "machine": "0x14c",
+   "image_base": "0x10000000",
+   "entry_point": "0x100024b3",
+   "image_size": 73728
+  },
+  {
+   "path": "Binaries/binkw32.dll",
+   "size": 178496,
+   "sha256": "53e9a36dba796122894fde8ad61db930d142376e52c3b7d18929f537b758aab8",
+   "machine": "0x14c",
+   "image_base": "0x18000000",
+   "entry_point": "0x180024f0",
+   "image_size": 229376
+  }
+ ]
+}

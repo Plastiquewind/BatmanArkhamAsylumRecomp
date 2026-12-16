@@ -1,4 +1,162 @@
 {
-  "modules": [
-  ]
+ "modules": [
+  {
+   "name": "asylum",
+   "file": "ShippingPC-BmGame.exe",
+   "sha256": "4dac1f5e2ac6710b7378fdce74601f616f4753e3756cb5fda63c7519cc2eb028",
+   "base": "0x400000",
+   "exe": true,
+   "path": "Binaries/ShippingPC-BmGame.exe"
+  },
+  {
+   "name": "msvcr80",
+   "file": "msvcr80.dll",
+   "sha256": "02bdde38e4c6bd795a092d496b8d6060cdbe71e22ef4d7a204e3050c1be44fa9",
+   "base": "0x78130000",
+   "exe": false,
+   "path": "msvcr80.dll",
+   "source": "redist"
+  },
+  {
+   "name": "msvcp80",
+   "file": "msvcp80.dll",
+   "sha256": "2026f3c4f830dff6883b88e2647272a52a132f25eb42c0d423e36b3f65a94d08",
+   "base": "0x7c420000",
+   "exe": false,
+   "path": "msvcp80.dll",
+   "source": "redist"
+  },
+  {
+   "name": "wxbase",
+   "file": "wxmsw28u_vc_custom.dll",
+   "sha256": "30f97699b5e5e8b6fc039ea3b3c3739f954d825e80377d2962ff4caeb3e753c6",
+   "base": "0x10000000",
+   "exe": false,
+   "path": "Binaries/wxmsw28u_vc_custom.dll"
+  },
+  {
+   "name": "wxcore",
+   "file": "wxmsw28u_core_vc_custom.dll",
+   "sha256": "788880ed55a4d1e227a73afeddce316f124ee6de37f88d3e126c8c721ea2f107",
+   "base": "0x10200000",
+   "exe": false,
+   "path": "Binaries/wxmsw28u_core_vc_custom.dll"
+  },
+  {
+   "name": "wxadv",
+   "file": "wxmsw28u_adv_vc_custom.dll",
+   "sha256": "29da87c727c53580e336696c949c923147c429f0a63dae514428d217490848a6",
+   "base": "0x10600000",
+   "exe": false,
+   "path": "Binaries/wxmsw28u_adv_vc_custom.dll"
+  },
+  {
+   "name": "wxaui",
+   "file": "wxmsw28u_aui_vc_custom.dll",
+   "sha256": "a49c2294c7838ff3ed1858943f6d130a52fefe4f9e2a90c80245104c0307905e",
+   "base": "0x10700000",
+   "exe": false,
+   "path": "Binaries/wxmsw28u_aui_vc_custom.dll"
+  },
+  {
+   "name": "wxhtml",
+   "file": "wxmsw28u_html_vc_custom.dll",
+   "sha256": "0ed9e4fbf92494959cf6ee0c34266019f0b8d34df9a3336c9e40007215852582",
+   "base": "0x10800000",
+   "exe": false,
+   "path": "Binaries/wxmsw28u_html_vc_custom.dll"
+  },
+  {
+   "name": "wxxml",
+   "file": "wxmsw28u_xml_vc_custom.dll",
+   "sha256": "724ec21d7fb029e48020fac0411537533e66fd0e05c161d2f9c87fa914e8070d",
+   "base": "0x10900000",
+   "exe": false,
+   "path": "Binaries/wxmsw28u_xml_vc_custom.dll"
+  },
+  {
+   "name": "wxxrc",
+   "file": "wxmsw28u_xrc_vc_custom.dll",
+   "sha256": "832635ad834e00eb872435a271265efaa414ec2444509a3eb787f3eeed219f3e",
+   "base": "0x10a00000",
+   "exe": false,
+   "path": "Binaries/wxmsw28u_xrc_vc_custom.dll"
+  },
+  {
+   "name": "nxcooking",
+   "file": "NxCooking.dll",
+   "sha256": "b40a9122d860f92b8811dab5d08b0f69756a4b29a5fb0b8bc60da4df099f7a5b",
+   "base": "0x11000000",
+   "exe": false,
+   "path": "Binaries/NxCooking.dll"
+  },
+  {
+   "name": "physxextensions",
+   "file": "PhysXExtensions.dll",
+   "sha256": "5dc4341dc8956df09c0e733b502b27da227c4326ae77771a6c302457db80e469",
+   "base": "0x11100000",
+   "exe": false,
+   "path": "Binaries/PhysXExtensions.dll"
+  },
+  {
+   "name": "apex",
+   "file": "APEX_release.dll",
+   "sha256": "9f38bf619ba23deb576339e4dbb1b985c937819772f48192c5b8c5b5a46f539c",
+   "base": "0x11200000",
+   "exe": false,
+   "path": "Binaries/APEX_release.dll"
+  },
+  {
+   "name": "physxloader",
+   "file": "PhysXLoader.dll",
+   "sha256": "742e72bcd1df84532d2824159331791d4a4b14827a8e16816647e9dba736c273",
+   "base": "0x11300000",
+   "exe": false,
+   "path": "PhysXLoader.dll",
+   "source": "redist"
+  },
+  {
+   "name": "physxcore",
+   "file": "PhysXCore.dll",
+   "sha256": "d5412a1f9771eb3723b3b2f2a48127aac735c91de6c0ab0785ae8a8031ec0e1c",
+   "base": "0x11400000",
+   "exe": false,
+   "path": "PhysXCore.dll",
+   "source": "redist"
+  },
+  {
+   "name": "physxcudart",
+   "file": "physxcudart_20.dll",
+   "sha256": "e7b1965ab2ba441c2f4040f6203c10e7d9f02bfbb794a25d2a022d95b6f01c70",
+   "base": "0x11900000",
+   "exe": false,
+   "path": "physxcudart_20.dll",
+   "source": "redist"
+  },
+  {
+   "name": "physxdevice",
+   "file": "PhysXDevice.dll",
+   "sha256": "9420b5117c7a26fb69878b0842d42884520f74f2c590ad259ef23c71652a750b",
+   "base": "0x11a00000",
+   "exe": false,
+   "path": "PhysXDevice.dll",
+   "source": "redist"
+  },
+  {
+   "name": "libresample",
+   "file": "libresample.dll",
+   "sha256": "052bcc01bcb797f6d0c5e0018795c2f813178c841e7d12947093da58fa2aff2f",
+   "base": "0x12000000",
+   "exe": false,
+   "path": "Binaries/libresample.dll"
+  },
+  {
+   "name": "binkw32",
+   "file": "binkw32.dll",
+   "sha256": "53e9a36dba796122894fde8ad61db930d142376e52c3b7d18929f537b758aab8",
+   "base": "0x18000000",
+   "exe": false,
+   "path": "Binaries/binkw32.dll"
+  }
+ ]
 }
