@@ -264,9 +264,11 @@ def main():
         print(f'{spec["name"]}: {len(roots)} metadata roots, {len(rows)} catalog entries', flush=True)
         # The PC port's catalog is a hint (disasm32's starts, run-time seeds): entries the bounded decoder
         # refuses are dropped and listed, not fatal as the UT3 port's checked catalogs are.
+        # The executable was linked without dropping unreferenced functions: about 245,000 functions and 70,000
+        # gap seeds, past lift_game's default limit of 250,000 entries, which guards against a catalog gone wrong.
         info, imports, decoder, functions, rejected = collect_functions(
             binary, [], (), label=spec["file"], compact=True, pointer_entries=roots | {r["address"] for r in rows},
-            jump_tables=module_jump_tables(spec))
+            jump_tables=module_jump_tables(spec), max_entries=400000)
         # Include delay-IAT names in generation; binding is performed by the host loader.
         for module in getattr(pe, "DIRECTORY_ENTRY_DELAY_IMPORT", []):
             for symbol in module.imports:

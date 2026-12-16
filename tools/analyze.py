@@ -52,7 +52,8 @@ def main():
                 force=args.force)
         else:
             out = A / "dll" / f"{row['name']}_functions.json"
-            run(out, [T / "disasm/disasm32.py", image, "-o", out], force=args.force)
+            # disasm32 itself, through a wrapper that lets it read past the end of a code section.
+            run(out, [ROOT / "tools/disasm32_sections.py", image, "-o", out], force=args.force)
 
 
 if __name__ == "__main__":
