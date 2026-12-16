@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "app": {
-    "label": "My Game",
-    "title": "My Game",
-    "logTag": "MyGame",
-    "storage": "MyGame",
+    "label": "Batman: Arkham Asylum",
+    "title": "Batman: Arkham Asylum",
+    "logTag": "Asylum",
+    "storage": "ArkhamAsylum",
     "github": "",
     "languages": [
       "en"
@@ -44,8 +44,8 @@
   "distributions": [
     {
       "id": "game",
-      "title": "My Game",
-      "activity": "com.example.port.GameActivity",
+      "title": "Batman: Arkham Asylum",
+      "activity": "com.arkhamasylumrecomp.port.GameActivity",
       "renderers": [
         "dxvk-turnip",
         "dxvk",
@@ -57,9 +57,12 @@
           "title": "Game data",
           "folder": "{storage}/game",
           "fixed": false,
-          "marker": "TODO/GameData/",
+          "marker": "BmGame/CookedPC/",
           "required": [
-            "TODO/GameData/"
+            "BmGame/CookedPC/",
+            "BmGame/Localization/",
+            "BmGame/Config/",
+            "Engine/Config/"
           ],
           "mount": true
         }
@@ -156,6 +159,6 @@
     }
   ],
   "hints": {
-    "gameFiles": "TODO: which folder of the installed PC game to choose."
+    "gameFiles": "Game data: the installed Steam game's folder (the one that holds BmGame and Engine). The game's programs are built into the port."
   }
 }

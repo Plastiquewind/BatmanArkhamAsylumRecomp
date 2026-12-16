@@ -1,4 +1,4 @@
-/* port_game.h of this port: fill in every TODO.
+/* port_game.h of the Batman: Arkham Asylum port.
  *
  * What the generic host (android-win32-d3d9-host/host) needs to know about the game it runs. The host includes it as
  * "port_game.h"; the definitions it declares live in the game layer's C files (template/game.c). */
@@ -8,32 +8,32 @@
 #include <stdint.h>
 
 /* ------------------------------------------------------------ identity */
-#define PORT_GAME_NAME "My Game"                            /* TODO: for logs */
+#define PORT_GAME_NAME "Batman: Arkham Asylum"
 /* Android log tag (logcat) and the files the host writes into userdata. */
-#define PORT_LOG_TAG "MyGame"                               /* TODO */
-#define PORT_LOG_FILE "mygame.log"                          /* TODO */
-#define PORT_CRASH_FILE "mygame-crash.txt"                  /* TODO */
+#define PORT_LOG_TAG "Asylum"
+#define PORT_LOG_FILE "arkhamasylum.log"
+#define PORT_CRASH_FILE "arkhamasylum-crash.txt"
 /* The Java package of the game's activity, for JNI names and FindClass: both spellings must match. */
-#define PORT_JAVA_PACKAGE "com/example/port"              /* TODO */
-#define PORT_JNI(cls, method) Java_com_example_port_##cls##_##method   /* TODO */
+#define PORT_JAVA_PACKAGE "com/arkhamasylumrecomp/port"
+#define PORT_JNI(cls, method) Java_com_arkhamasylumrecomp_port_##cls##_##method
 
 /* ------------------------------------------------------- guest layout */
 /* The installation directory as the guest sees it, the executable's folder below it and its name. */
-#define PORT_GAME_ROOT "C:\\Games\\MyGame"                  /* TODO */
-#define PORT_GAME_BIN "Binaries"                            /* TODO */
-#define PORT_GAME_EXE "MyGame.exe"                          /* TODO */
+#define PORT_GAME_ROOT "C:\\Games\\ArkhamAsylum"
+#define PORT_GAME_BIN "Binaries"                 /* Steam GOTY: no Win32 subfolder */
+#define PORT_GAME_EXE "ShippingPC-BmGame.exe"
 #define PORT_GAME_EXE_PATH PORT_GAME_ROOT "\\" PORT_GAME_BIN "\\" PORT_GAME_EXE
 /* The arguments after the executable when nothing else gives a command line. */
-#define PORT_GAME_ARGS ""                                   /* TODO */
+#define PORT_GAME_ARGS "-forcelogflush"           /* UE3: write the log as it goes, so a crash keeps its last lines */
 /* The game's data and userdata when no launcher passes folders (the command-line build). */
-#define PORT_GAME_STORAGE "/sdcard/MyGame"                  /* TODO */
+#define PORT_GAME_STORAGE "/sdcard/ArkhamAsylum"
 
 /* ---------------------------------------------------------- platform */
-#define PORT_STEAM_APP_ID 0u                                /* TODO: the Steam app id, 0 without Steam */
+#define PORT_STEAM_APP_ID 35140u                       /* Batman: Arkham Asylum GOTY */
 /* Stack of guest threads. Large lifted bodies compiled without optimisation need more. */
-#define PORT_HOST_STACK_SIZE (64u << 20)
+#define PORT_HOST_STACK_SIZE (256u << 20)   /* as Arkham City (same engine family); tuned after the first lift */
 /* 1: Turnip renders in sysmem unless the player's turnip-flags.txt says "gmem". */
-#define PORT_TURNIP_SYSMEM 0
+#define PORT_TURNIP_SYSMEM 1   /* until the game is proven on Turnip's GMEM path */
 
 /* ------------------------------------------------------------- tables */
 /* System DLLs the host answers itself besides its own list (pe.c): no file is looked for. */

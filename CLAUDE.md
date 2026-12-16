@@ -1,9 +1,6 @@
-# <Game> Android port: notes for agents
+# Batman: Arkham Asylum Android port: notes for agents
 
-<!-- new-port: replace <Game>, <package>, <library>, <apk>, <log tag>, <log file>, <crash file>, <storage> and the
-     lift driver's name with this port's values, and delete this comment. -->
-
-A native Android ARM64 port of <Game>: the game's x86 executable and DLLs are statically recompiled to C, compiled
+A native Android ARM64 port of Batman: Arkham Asylum Game of the Year Edition (Steam PC build, app 35140): the game's x86 executable and DLLs are statically recompiled to C, compiled
 for ARM64 with a Win32 / Direct3D 9 host, and rendered through DXVK (on the device's Vulkan driver or a bundled Mesa
 Turnip) or OpenGL ES. The architecture and pitfalls shared by every port are in
 [android-port-devkit](https://github.com/Plastiquewind/android-port-devkit): read its `docs/ARCHITECTURE.md` and
@@ -43,7 +40,7 @@ needs a stronger one, say so and let the user switch.
 ```powershell
 python tools/check_toolchain.py
 python ext/android-port-build/tools/make_pe_tables.py   # after any lift
-python ext/android-port-build/tools/build_apk.py        # build/apk/<apk>, build/android/lib<library>.so
+python ext/android-port-build/tools/build_apk.py        # build/apk/arkhamasylum.apk, build/android/libarkhamasylum.so
 ```
 
 A full build of a large game takes about 15 minutes; run long builds in the background. The analysis inputs and
@@ -51,11 +48,11 @@ A full build of a large game takes about 15 minutes; run long builds in the back
 
 ## Device
 
-Package `<package>`; userdata in `/sdcard/Android/data/<package>/files/userdata` (log `<log file>`, crash journal
-`<crash file>`, logcat tag `<log tag>`); game data in `<storage>/game`. Follow the devkit's `device-loop` skill:
+Package `com.arkhamasylumrecomp.port`; userdata in `/sdcard/Android/data/com.arkhamasylumrecomp.port/files/userdata` (log `arkhamasylum.log`, crash journal
+`arkhamasylum-crash.txt`, logcat tag `Asylum`); game data in `/sdcard/ArkhamAsylum/game`. Follow the devkit's `device-loop` skill:
 
 - `adb shell df -h /data` before every install; stop when space is short.
-- `adb install -r --no-incremental build/apk/<apk>`. Never uninstall and never lower the versionCode: both delete the
+- `adb install -r --no-incremental build/apk/arkhamasylum.apk`. Never uninstall and never lower the versionCode: both delete the
   player's saves and configuration.
 - Do not delete or change anything on the device beyond the install without asking.
 
@@ -85,3 +82,9 @@ Package `<package>`; userdata in `/sdcard/Android/data/<package>/files/userdata`
 
 <!-- Facts about this game that the code does not make obvious: crashes and their causes, settings that must keep a
      value, hooks and why they exist. -->
+
+- The executable is `Binaries/ShippingPC-BmGame.exe` (32-bit, Unreal Engine 3, Direct3D 9), with no `Win32`
+  subfolder; cooked data is in `BmGame/CookedPC/`. Its C runtime is Visual C++ 2005 (`msvcr80`, `msvcp80`).
+- Middleware named by the executable's imports: PhysX and APEX, Bink video, FMOD audio, Scaleform GFx, Steamworks.
+- `PORT_TURNIP_SYSMEM` is 1 and `PORT_HOST_STACK_SIZE` 256 MB as in the Arkham City port; neither is proven for this
+  game yet.
