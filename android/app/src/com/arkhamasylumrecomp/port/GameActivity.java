@@ -81,6 +81,12 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
         if (started || !surfaceReady || displayWidth == 0) return;
         File userdata = new File(getExternalFilesDir(null), "userdata");
         if (!userdata.isDirectory() && !userdata.mkdirs()) { refuse("Cannot create " + userdata); return; }
+        try {
+            if (AsylumConfig.prepare(userdata)) android.util.Log.i(PortConfig.LOG_TAG, "UserEngine.ini written (language)");
+        } catch (IOException error) {
+            refuse("Could not prepare the game's settings: " + error.getMessage());
+            return;
+        }
         String renderer = launch != null && launch.renderer() != null ? launch.renderer() : "gles";
         int error = nativeConfigure(60, getIntent().getIntExtra("queryWaitUs", 0), getIntent().getIntExtra("precacheWaitUs", 50), false);
         if (error == 0) error = nativeStart(userdata.getAbsolutePath(), renderer, false, displayWidth, displayHeight, 0);
