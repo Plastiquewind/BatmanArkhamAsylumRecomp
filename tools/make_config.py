@@ -60,6 +60,13 @@ JUMP_TABLES = {
     "libresample": [0x12006008, 0x12008398],
 }
 
+# Other switch tables, as (address, first_index, count). The executable's decompressor at 0x17FBF50 dispatches on
+# a literal byte plus a state offset (jmp [edx*4 + 0x1801328] with edx = byte + esi, bounded by cmp edx, 0x2FF):
+# the index is a sum of two registers, which the decoder does not bound. Run 8 trapped at its case 0x17FC0EF.
+OTHER_JUMP_TABLES = {
+    "asylum": [(0x1801328, 0, 768)],
+}
+
 
 def jump_table_rows(name, image, base):
     rows = []
@@ -69,6 +76,13 @@ def jump_table_rows(name, image, base):
         if len(table) != 32:
             raise SystemExit(f"{name}: jump table {address:#x} outside the image")
         rows.append({"address": hex(address), "first_index": -7, "count": 8,
+                     "sha256": hashlib.sha256(table).hexdigest()})
+    for address, first, count in OTHER_JUMP_TABLES.get(name, []):
+        start = address + 4 * first - base
+        table = image[start:start + 4 * count]
+        if len(table) != 4 * count:
+            raise SystemExit(f"{name}: jump table {address:#x} outside the image")
+        rows.append({"address": hex(address), "first_index": first, "count": count,
                      "sha256": hashlib.sha256(table).hexdigest()})
     return rows
 

@@ -6,7 +6,15 @@
    "sha256": "4dac1f5e2ac6710b7378fdce74601f616f4753e3756cb5fda63c7519cc2eb028",
    "base": "0x400000",
    "exe": true,
-   "path": "Binaries/ShippingPC-BmGame.exe"
+   "path": "Binaries/ShippingPC-BmGame.exe",
+   "jump_tables": [
+    {
+     "address": "0x1801328",
+     "first_index": 0,
+     "count": 768,
+     "sha256": "4f0a7398a6f32c7179d011578bdda383d5002b96a966b51dd59d881390f53a99"
+    }
+   ]
   },
   {
    "name": "msvcr80",
