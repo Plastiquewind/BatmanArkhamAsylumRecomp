@@ -138,6 +138,15 @@
    "image_size": 4632576
   },
   {
+   "path": "PhysXCooking.dll",
+   "size": 390424,
+   "sha256": "609a467c7674edb91f4a10a2ba763f256cf901ebaf02561d901e5f76629102c3",
+   "machine": "0x14c",
+   "image_base": "0x10000000",
+   "entry_point": "0x10036960",
+   "image_size": 405504
+  },
+  {
    "path": "physxcudart_20.dll",
    "size": 197912,
    "sha256": "e7b1965ab2ba441c2f4040f6203c10e7d9f02bfbb794a25d2a022d95b6f01c70",
