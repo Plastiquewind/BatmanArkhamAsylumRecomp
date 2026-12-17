@@ -116,3 +116,11 @@ def module_source(row):
     if source:
         raise SystemExit(f"config/modules.json: unknown source {source!r} for {row.get('file')}")
     return game_dir() / row["path"]
+
+
+def steam_headers():
+    """The Steamworks SDK headers tools/gen_steam.py reads (STEAM_HEADERS or steam_headers in local.json)."""
+    path = _setting("STEAM_HEADERS", "steam_headers")
+    if path:
+        return path
+    raise SystemExit("The Steamworks SDK headers are not set: set STEAM_HEADERS or steam_headers in local.json")
