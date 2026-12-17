@@ -34,6 +34,9 @@
 #define PORT_HOST_STACK_SIZE (256u << 20)   /* as Arkham City (same engine family); tuned after the first lift */
 /* 1: Turnip renders in sysmem unless the player's turnip-flags.txt says "gmem". */
 #define PORT_TURNIP_SYSMEM 1   /* until the game is proven on Turnip's GMEM path */
+/* FMOD Ex's DirectSound output counts only the devices DirectSoundEnumerate lists with a GUID, skipping the primary
+ * entry; without one it finds no driver and the game plays no sound of its own (only Bink movies are heard). */
+#define PORT_DSOUND_ENDPOINT 1
 
 /* ------------------------------------------------------------- tables */
 /* System DLLs the host answers itself besides its own list (pe.c): no file is looked for. */
