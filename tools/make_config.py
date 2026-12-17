@@ -44,6 +44,32 @@ MODULES = [
     ("binkw32", "binkw32.dll", "Binaries/binkw32.dll", 0x18000000, False),
 ]
 
+# Switch tables the decoder cannot bound: the reverse-copy tail of the Visual C++ memcpy/memmove, entered as
+# jmp [ecx*4 + table] with ecx from -7 to 0. Each copy of the CRT (msvcr80 itself and the DLLs that link it
+# statically) has two, one per copy direction. Found by the unrolled `mov eax, [esi+ecx*4+0x1c]` sequence they
+# point at; the first run trapped at msvcr80's 0x78145684 without them.
+JUMP_TABLES = {
+    "msvcr80": [0x781452E0, 0x78145650],
+    "nxcooking": [0x1109AAB0, 0x1109CA40],
+    "physxextensions": [0x1110DBE0, 0x11116070],
+    "physxloader": [0x11307650, 0x113091D0],
+    "physxcore": [0x116E7040, 0x116E74F0],
+    "physxcudart": [0x11916668, 0x11918118],
+    "libresample": [0x12006008, 0x12008398],
+}
+
+
+def jump_table_rows(name, image, base):
+    rows = []
+    for address in JUMP_TABLES.get(name, []):
+        start = address - 7 * 4 - base
+        table = image[start:start + 8 * 4]
+        if len(table) != 32:
+            raise SystemExit(f"{name}: jump table {address:#x} outside the image")
+        rows.append({"address": hex(address), "first_index": -7, "count": 8,
+                     "sha256": hashlib.sha256(table).hexdigest()})
+    return rows
+
 
 def main():
     modules, inputs, spans = [], [], []
@@ -72,6 +98,9 @@ def main():
         if preferred != base and rebase_image(image, preferred)[0] != raw:
             raise SystemExit(f"{file}: rebasing back does not give the original")
         (rebased / file).write_bytes(image)
+        tables = jump_table_rows(name, pefile.PE(data=image, fast_load=True).get_memory_mapped_image(), base)
+        if tables:
+            row["jump_tables"] = tables
         print(f"{name:16s} {file:30s} {base:#010x} {size:#9x}" + ("" if preferred == base else f"  (from {preferred:#x})"))
     spans.sort()
     for (a, b, f), (c, d, g) in zip(spans, spans[1:]):

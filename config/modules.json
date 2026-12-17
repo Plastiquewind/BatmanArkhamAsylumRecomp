@@ -15,7 +15,21 @@
    "base": "0x78130000",
    "exe": false,
    "path": "msvcr80.dll",
-   "source": "redist"
+   "source": "redist",
+   "jump_tables": [
+    {
+     "address": "0x781452e0",
+     "first_index": -7,
+     "count": 8,
+     "sha256": "f85859e079cd332b1b100480769f011dbd23235fe369e64fe52ba6099e4667cc"
+    },
+    {
+     "address": "0x78145650",
+     "first_index": -7,
+     "count": 8,
+     "sha256": "d15e2867758bccead74f46617a03115491458c5761c6a4acd38935c6d3623f7b"
+    }
+   ]
   },
   {
    "name": "msvcp80",
@@ -88,7 +102,21 @@
    "sha256": "b40a9122d860f92b8811dab5d08b0f69756a4b29a5fb0b8bc60da4df099f7a5b",
    "base": "0x11000000",
    "exe": false,
-   "path": "Binaries/NxCooking.dll"
+   "path": "Binaries/NxCooking.dll",
+   "jump_tables": [
+    {
+     "address": "0x1109aab0",
+     "first_index": -7,
+     "count": 8,
+     "sha256": "4053edeab6c335039264d17c606ba199b1fccdb1fa5000d292cf5e723b432753"
+    },
+    {
+     "address": "0x1109ca40",
+     "first_index": -7,
+     "count": 8,
+     "sha256": "20a9e632af2c26d477d509bf2a912a29632dc40e12772bf53bb5f48aa6d27be2"
+    }
+   ]
   },
   {
    "name": "physxextensions",
@@ -96,7 +124,21 @@
    "sha256": "5dc4341dc8956df09c0e733b502b27da227c4326ae77771a6c302457db80e469",
    "base": "0x11100000",
    "exe": false,
-   "path": "Binaries/PhysXExtensions.dll"
+   "path": "Binaries/PhysXExtensions.dll",
+   "jump_tables": [
+    {
+     "address": "0x1110dbe0",
+     "first_index": -7,
+     "count": 8,
+     "sha256": "d253ffa9a81e3c4ef3130bf79a95a5f53fa99240848d2403062a98d041d208b8"
+    },
+    {
+     "address": "0x11116070",
+     "first_index": -7,
+     "count": 8,
+     "sha256": "ee1dec06fef2af44fbbd041f250772a65f96a041e5b1e23c691e16fcea6d1f67"
+    }
+   ]
   },
   {
    "name": "apex",
@@ -113,7 +155,21 @@
    "base": "0x11300000",
    "exe": false,
    "path": "PhysXLoader.dll",
-   "source": "redist"
+   "source": "redist",
+   "jump_tables": [
+    {
+     "address": "0x11307650",
+     "first_index": -7,
+     "count": 8,
+     "sha256": "38e1b68575b93a9a2decb5ad8541f6d9d6dcc493bc32e748e6a86be9b79a5c02"
+    },
+    {
+     "address": "0x113091d0",
+     "first_index": -7,
+     "count": 8,
+     "sha256": "724ae5b07a650efd1e90e17aa62f3e31de39bcda445e78ae61489af0af5be27d"
+    }
+   ]
   },
   {
    "name": "physxcore",
@@ -122,7 +178,21 @@
    "base": "0x11400000",
    "exe": false,
    "path": "PhysXCore.dll",
-   "source": "redist"
+   "source": "redist",
+   "jump_tables": [
+    {
+     "address": "0x116e7040",
+     "first_index": -7,
+     "count": 8,
+     "sha256": "bb5b35d747e9e0cfacb2acf8ebfa9a98883dd2cb93f02e12bfc8f7fdc56b48e1"
+    },
+    {
+     "address": "0x116e74f0",
+     "first_index": -7,
+     "count": 8,
+     "sha256": "b4bc27639fe1e66c53dac7aaad0835dded9bb1a13d7dbe98ef7386505a25af3a"
+    }
+   ]
   },
   {
    "name": "physxcudart",
@@ -131,7 +201,21 @@
    "base": "0x11900000",
    "exe": false,
    "path": "physxcudart_20.dll",
-   "source": "redist"
+   "source": "redist",
+   "jump_tables": [
+    {
+     "address": "0x11916668",
+     "first_index": -7,
+     "count": 8,
+     "sha256": "9b641e15fc9f6e8dc656b8481c9c38a0e157e3ee1e186b32146848b08589996e"
+    },
+    {
+     "address": "0x11918118",
+     "first_index": -7,
+     "count": 8,
+     "sha256": "d677e0a20f81eea58dbdda961c76a5d6244e2e97a7f2c24f2f5f5ffa40449c92"
+    }
+   ]
   },
   {
    "name": "physxdevice",
@@ -148,7 +232,21 @@
    "sha256": "052bcc01bcb797f6d0c5e0018795c2f813178c841e7d12947093da58fa2aff2f",
    "base": "0x12000000",
    "exe": false,
-   "path": "Binaries/libresample.dll"
+   "path": "Binaries/libresample.dll",
+   "jump_tables": [
+    {
+     "address": "0x12006008",
+     "first_index": -7,
+     "count": 8,
+     "sha256": "e88f4f118bd206e03d1d29f3f58f3a51681f582ef8678d7458414f03d1d4576a"
+    },
+    {
+     "address": "0x12008398",
+     "first_index": -7,
+     "count": 8,
+     "sha256": "000d00722b5a4130de0bbc99fab07412ba3441d8838af031744a49e0419907ef"
+    }
+   ]
   },
   {
    "name": "binkw32",
