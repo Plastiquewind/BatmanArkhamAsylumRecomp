@@ -17,6 +17,12 @@
   },
   "optnone_default": 12000,
   "x87_slot_modules": [],
-  "wraps": {},
+  "wraps": {
+    "sub_00542A10": "render_ring_native.c: render ring AllocationContext constructor, acquire after",
+    "sub_00542AD0": "render_ring_native.c: render ring AllocationContext::Commit, release before",
+    "sub_00542B40": "render_ring_native.c: render ring BeginRead, acquire after",
+    "sub_00542B90": "render_ring_native.c: render ring FinishRead, release before",
+    "sub_005470A0": "render_ring_native.c: thunk holding a copy of render ring Commit, release before"
+  },
   "same_unit_wraps": []
 }
