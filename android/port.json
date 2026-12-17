@@ -25,7 +25,8 @@
         "title": "GNU GPL 3.0: this port"
       },
       "native-licenses/"
-    ]
+    ],
+    "iconLabel": "Arkham Asylum"
   },
   "theme": {
     "background": [
@@ -39,7 +40,16 @@
     "playGlow": "#8FB2D9",
     "playParticles": "#E4EEF8",
     "text": "#EDF1F5",
-    "playEffect": "none"
+    "playEffect": "pulse",
+    "card": "#E00E131A",
+    "cardStroke": "#4D8FA9C6",
+    "cell": "#1D2530",
+    "muted": "#94A0AF",
+    "error": "#FF8C7A",
+    "good": "#9FD59A",
+    "titleFont": "sans-serif-medium",
+    "backgroundShade": "#8C05070B",
+    "backgroundImage": "launcher_backdrop"
   },
   "distributions": [
     {
@@ -122,6 +132,160 @@
     ]
   },
   "options": [
+    {
+      "key": "game_language",
+      "page": "game",
+      "type": "choice",
+      "default": "INT",
+      "title": {
+        "en": "Game language"
+      },
+      "hint": {
+        "en": "The game's text and speech. Applied at each start; the launcher's own language is separate."
+      },
+      "choices": [
+        {
+          "value": "INT",
+          "title": {
+            "en": "English"
+          }
+        },
+        {
+          "value": "FRA",
+          "title": {
+            "en": "French"
+          }
+        },
+        {
+          "value": "DEU",
+          "title": {
+            "en": "German"
+          }
+        },
+        {
+          "value": "ITA",
+          "title": {
+            "en": "Italian"
+          }
+        },
+        {
+          "value": "ESN",
+          "title": {
+            "en": "Spanish"
+          }
+        }
+      ]
+    },
+    {
+      "key": "resolution",
+      "page": "display",
+      "type": "choice",
+      "default": "720",
+      "title": {
+        "en": "Game resolution"
+      },
+      "hint": {
+        "en": "The height the game draws at; the width follows the screen's shape and the game runs fullscreen. Lower is faster and cooler. \"As set in the game\" keeps the game's own 1024x768 window, with black bars."
+      },
+      "choices": [
+        {
+          "value": "game",
+          "title": {
+            "en": "As set in the game"
+          }
+        },
+        {
+          "value": "540",
+          "title": "540p"
+        },
+        {
+          "value": "720",
+          "title": "720p"
+        },
+        {
+          "value": "900",
+          "title": "900p"
+        },
+        {
+          "value": "1080",
+          "title": "1080p"
+        }
+      ]
+    },
+    {
+      "key": "graphics",
+      "page": "display",
+      "type": "choice",
+      "default": "game",
+      "title": {
+        "en": "Graphics quality"
+      },
+      "hint": {
+        "en": "Detail level, shadows, ambient occlusion, motion blur, depth of field, lens flares, distortion and texture filtering. Applied at each start; \"As set in the game\" keeps the game's own values."
+      },
+      "choices": [
+        {
+          "value": "game",
+          "title": {
+            "en": "As set in the game"
+          }
+        },
+        {
+          "value": "low",
+          "title": {
+            "en": "Low (fastest)"
+          }
+        },
+        {
+          "value": "medium",
+          "title": {
+            "en": "Medium"
+          }
+        },
+        {
+          "value": "high",
+          "title": {
+            "en": "High"
+          }
+        }
+      ]
+    },
+    {
+      "key": "fps_limit",
+      "page": "display",
+      "type": "choice",
+      "default": "60",
+      "title": {
+        "en": "Frame rate limit"
+      },
+      "hint": {
+        "en": "A lower limit gives steadier frame pacing, less heat and longer battery life. Never above the screen's refresh rate."
+      },
+      "choices": [
+        {
+          "value": "30",
+          "title": "30 fps"
+        },
+        {
+          "value": "40",
+          "title": "40 fps"
+        },
+        {
+          "value": "45",
+          "title": "45 fps"
+        },
+        {
+          "value": "60",
+          "title": "60 fps"
+        },
+        {
+          "value": "display",
+          "title": {
+            "en": "The screen's highest refresh rate"
+          }
+        }
+      ]
+    },
     {
       "key": "fps_counter",
       "page": "display",
@@ -232,6 +396,22 @@
       ]
     },
     {
+      "key": "camera_sensitivity",
+      "page": "controls",
+      "type": "range",
+      "default": 100,
+      "min": 50,
+      "max": 100,
+      "step": 10,
+      "unit": "%",
+      "title": {
+        "en": "Camera sensitivity"
+      },
+      "hint": {
+        "en": "How fast the right stick turns the camera: on a controller, and on screen with the virtual right stick or swipes. Lower it for slower, finer camera turns."
+      }
+    },
+    {
       "key": "device_rumble",
       "page": "controls",
       "type": "bool",
@@ -245,6 +425,9 @@
     }
   ],
   "hints": {
-    "gameFiles": "Game data: the installed Steam game's folder (the one that holds BmGame and Engine). The game's programs are built into the port."
+    "gameFiles": "Game data: the installed Steam game's folder (the one that holds BmGame and Engine). The game's programs are built into the port.",
+    "options": {
+      "en": "The game's other settings are in its own Options menu. Language, resolution, graphics and the frame rate limit chosen here replace the game's values at every start."
+    }
   }
 }

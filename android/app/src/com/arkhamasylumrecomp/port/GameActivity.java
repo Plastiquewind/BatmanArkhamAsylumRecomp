@@ -60,6 +60,7 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
     private TextView status;
     private FpsOverlay fpsOverlay;
     private TouchPad touchPad;
+    private android.widget.ImageView splash;
     private boolean surfaceReady, started;
     private int displayWidth, displayHeight;
 
@@ -122,6 +123,32 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
         }, pad);
         root.addView(touchPad, 1, new FrameLayout.LayoutParams(-1, -1));
         input.setPadUse(touchPad::padUsed);
+        /* The PC game's splash (BmGame/Splash/PC/Splash.bmp, composed at build time by tools/launcher_art.py) from
+           Play until the game's first frame, over the surface and the touch controls. */
+        int splashImage = getResources().getIdentifier("game_splash", "drawable", getPackageName());
+        if (splashImage != 0) {
+            splash = new android.widget.ImageView(this);
+            splash.setScaleType(android.widget.ImageView.ScaleType.CENTER_CROP);
+            splash.setImageResource(splashImage);
+            splash.setBackgroundColor(0xFF000000);
+            root.addView(splash, new FrameLayout.LayoutParams(-1, -1));
+        }
+    }
+
+    /** The frame cap: the launcher's "fps_limit" (a number, or "display" for the screen's highest rate), never
+     *  above the screen's highest rate; 60 without the launcher. The host limits frames to it with every renderer. */
+    private int fpsLimit() {
+        android.view.Display display = getWindowManager().getDefaultDisplay();
+        float highest = display.getRefreshRate();
+        for (android.view.Display.Mode mode : display.getSupportedModes())
+            if (mode.getPhysicalWidth() == display.getMode().getPhysicalWidth()
+                && mode.getPhysicalHeight() == display.getMode().getPhysicalHeight())
+                highest = Math.max(highest, mode.getRefreshRate());
+        int top = Math.max(30, Math.round(highest));
+        String chosen = android.system.Os.getenv("PORT_OPTION_FPS_LIMIT");
+        if ("display".equals(chosen)) return top;
+        if (chosen != null && chosen.matches("[0-9]{1,3}")) return Math.max(10, Math.min(Integer.parseInt(chosen), top));
+        return Math.min(60, top);
     }
 
     /* A gamepad connected or removed: the on-screen pad hides or comes back, and the game is told. */
@@ -144,12 +171,25 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
         if (!userdata.isDirectory() && !userdata.mkdirs()) { refuse("Cannot create " + userdata); return; }
         try {
             if (AsylumConfig.prepare(userdata)) android.util.Log.i(PortConfig.LOG_TAG, "UserEngine.ini written (language)");
+            /* The launcher's resolution, graphics, language and frame cap go into the game's own settings; "game"
+               (or a start without the launcher) leaves the values of the game's own menu. */
+            int written = AsylumConfig.apply(userdata, android.system.Os.getenv("PORT_OPTION_RESOLUTION"),
+                android.system.Os.getenv("PORT_OPTION_GRAPHICS"), android.system.Os.getenv("PORT_OPTION_GAME_LANGUAGE"),
+                fpsLimit(), displayWidth, displayHeight);
+            String camera = android.system.Os.getenv("PORT_OPTION_CAMERA_SENSITIVITY");
+            try {
+                if (camera != null && !camera.trim().isEmpty() && AsylumConfig.cameraSpeed(userdata, Integer.parseInt(camera.trim()))) ++written;
+            } catch (NumberFormatException ignored) { }
+            android.util.Log.i(PortConfig.LOG_TAG, "launcher options: resolution " + android.system.Os.getenv("PORT_OPTION_RESOLUTION")
+                + ", graphics " + android.system.Os.getenv("PORT_OPTION_GRAPHICS") + ", language "
+                + android.system.Os.getenv("PORT_OPTION_GAME_LANGUAGE") + ", fps " + fpsLimit() + ", camera " + camera
+                + ": " + written + " settings file(s) changed");
         } catch (IOException error) {
             refuse("Could not prepare the game's settings: " + error.getMessage());
             return;
         }
         String renderer = launch != null && launch.renderer() != null ? launch.renderer() : "gles";
-        int error = nativeConfigure(60, getIntent().getIntExtra("queryWaitUs", 0), getIntent().getIntExtra("precacheWaitUs", 50), false);
+        int error = nativeConfigure(fpsLimit(), getIntent().getIntExtra("queryWaitUs", 0), getIntent().getIntExtra("precacheWaitUs", 50), false);
         if (error == 0) error = nativeStart(userdata.getAbsolutePath(), renderer, false, displayWidth, displayHeight, 0);
         if (error != 0) { refuse("Could not start the game thread: " + error); return; }
         started = true;
@@ -162,7 +202,7 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
             float scale = FpsCounter.hudScale(getResources().getDisplayMetrics().density);
             if (counter == FpsCounter.FRAME_RATE) fpsOverlay = FpsOverlay.frameRateOnly(this, scale, GameActivity::nativeFrameTimes);
             else fpsOverlay = new FpsOverlay(this, scale, GameActivity::nativeFrameTimes, counter == FpsCounter.SYSTEM
-                ? new SystemInfo(this, renderer, displayWidth, displayHeight, 60,
+                ? new SystemInfo(this, renderer, displayWidth, displayHeight, fpsLimit(),
                     getDisplay() != null ? getDisplay().getRefreshRate() : 0) : null);
             root.addView(fpsOverlay, 1, new FrameLayout.LayoutParams(-1, -1));
             fpsOverlay.start();
@@ -177,6 +217,11 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
             int result = nativeStatus();
             if (result == Integer.MAX_VALUE) {
                 status.setVisibility(View.GONE);
+                if (splash != null) {
+                    android.widget.ImageView shown = splash;
+                    splash = null;
+                    shown.animate().alpha(0f).setDuration(250).withEndAction(() -> root.removeView(shown)).start();
+                }
                 if (launch != null) launch.firstFrame(root);
             } else if (result != Integer.MIN_VALUE) {
                 if (launch != null) launch.exited(result);
