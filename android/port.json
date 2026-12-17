@@ -156,6 +156,92 @@
           }
         }
       ]
+    },
+    {
+      "key": "touch_controls",
+      "page": "controls",
+      "type": "choice",
+      "default": "auto",
+      "title": {
+        "en": "On-screen controls"
+      },
+      "hint": {
+        "en": "When to show the on-screen gamepad. Auto hides it in the main menu, the pause menu and while a physical controller is in use; Always visible keeps it in those menus too. Menus take touches either way."
+      },
+      "choices": [
+        {
+          "value": "auto",
+          "title": {
+            "en": "Auto (hide while a controller is in use)"
+          }
+        },
+        {
+          "value": "visible",
+          "title": {
+            "en": "Always visible"
+          }
+        },
+        {
+          "value": "hidden",
+          "title": {
+            "en": "Always hidden"
+          }
+        }
+      ]
+    },
+    {
+      "key": "touch_controls_alpha",
+      "page": "controls",
+      "type": "range",
+      "default": 100,
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "title": {
+        "en": "On-screen controls opacity"
+      },
+      "hint": {
+        "en": "Opacity of the on-screen controls; 100% is fully visible."
+      }
+    },
+    {
+      "key": "touch_camera",
+      "page": "controls",
+      "type": "choice",
+      "default": "stick",
+      "title": {
+        "en": "On-screen camera control"
+      },
+      "hint": {
+        "en": "How a finger on the right side of the screen turns the camera: a virtual right stick where it lands, or swipes that turn the view as far as the finger moves."
+      },
+      "choices": [
+        {
+          "value": "stick",
+          "title": {
+            "en": "Virtual right stick"
+          }
+        },
+        {
+          "value": "swipe",
+          "title": {
+            "en": "Swipes"
+          }
+        }
+      ]
+    },
+    {
+      "key": "device_rumble",
+      "page": "controls",
+      "type": "bool",
+      "default": "1",
+      "title": {
+        "en": "Rumble through the device"
+      },
+      "hint": {
+        "en": "When the controller in use has no rumble motor (the built-in controls of many handhelds), the device itself vibrates instead."
+      }
     }
   ],
   "hints": {

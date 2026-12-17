@@ -65,12 +65,13 @@ extern const size_t port_game_text_count;
 /* -------------------------------------------------------------- hooks */
 /* The game thread, once a frame (XInputGetState of controller 0). */
 void port_game_frame(void);
-/* PORT_STATE_* bits from any thread; PORT_STATE_UNKNOWN before the game can tell. The touch pad shows in
- * PORT_STATE_GAMEPLAY. */
+/* PORT_STATE_* bits from any thread; PORT_STATE_UNKNOWN before the game can tell. The touch pad hides in
+ * PORT_STATE_MENU and PORT_STATE_PAUSED (the front end and the pause menu). PORT_STATE_MINIGAME: a screen that
+ * wants the right stick held, where the touch pad's camera side is a stick. */
 enum {
     PORT_STATE_UNKNOWN = -1,
     PORT_STATE_GAMEPLAY = 1, PORT_STATE_PROMPT = 2, PORT_STATE_NO_PLAYER = 4, PORT_STATE_MOVIE = 8,
-    PORT_STATE_CINEMATIC = 16, PORT_STATE_MENU = 32, PORT_STATE_PAUSED = 64,
+    PORT_STATE_CINEMATIC = 16, PORT_STATE_MENU = 32, PORT_STATE_PAUSED = 64, PORT_STATE_MINIGAME = 128,
 };
 int port_game_state(void);
 /* Whether CreateFile of an existing file (leaf name) reports it missing, e.g. startup movies. */

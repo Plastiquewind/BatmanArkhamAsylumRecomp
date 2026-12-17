@@ -2,6 +2,12 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "port_game.h"
+#include "asylum_objects.h"
+
+_Static_assert(OB_STATE_GAMEPLAY == PORT_STATE_GAMEPLAY && OB_STATE_MENU == PORT_STATE_MENU &&
+               OB_STATE_PAUSED == PORT_STATE_PAUSED && OB_STATE_MINIGAME == PORT_STATE_MINIGAME &&
+               OB_STATE_UNKNOWN == PORT_STATE_UNKNOWN,
+               "ob_gameplay_state reports PORT_STATE_* bits");
 
 /* System DLLs the game imports that the host answers without a file (besides the host's own list in pe.c). */
 /* Imports the host answers itself that are not in its own list: Steam and D3DX (the executable), the session, fault
@@ -38,10 +44,15 @@ const port_text port_game_texts[] = { {"", "", ""} };
 const size_t port_game_text_count = 0;
 
 /* The game thread, once a frame: poll the game's state here if the port needs it. */
-void port_game_frame(void) {}
+void port_game_frame(void)
+{
+    ob_probe_tick();
+    ob_gameplay_tick();
+}
 
-/* PORT_STATE_* bits; the touch pad shows in PORT_STATE_GAMEPLAY. Without a way to tell, report gameplay. */
-int port_game_state(void) { return PORT_STATE_GAMEPLAY; }
+/* PORT_STATE_* bits from the game's objects (asylum_objects.c); the touch pad hides in the front end and the pause
+ * menu. */
+int port_game_state(void) { return ob_gameplay_state(); }
 
 /* 1 to make CreateFile of an existing file report it missing (leaf name), e.g. unskippable startup movies. */
 int port_game_hidden_file(const char *leaf) { (void)leaf; return 0; }
