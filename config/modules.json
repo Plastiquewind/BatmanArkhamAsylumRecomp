@@ -195,6 +195,29 @@
    ]
   },
   {
+   "name": "physxcooking",
+   "file": "PhysXCooking.dll",
+   "sha256": "609a467c7674edb91f4a10a2ba763f256cf901ebaf02561d901e5f76629102c3",
+   "base": "0x11b00000",
+   "exe": false,
+   "path": "PhysXCooking.dll",
+   "source": "redist",
+   "jump_tables": [
+    {
+     "address": "0x11b34f80",
+     "first_index": -7,
+     "count": 8,
+     "sha256": "30c25c45d9041b96baa655c6344c8497e41ba9899a85d57f91ab6f9d4373103c"
+    },
+    {
+     "address": "0x11b352f0",
+     "first_index": -7,
+     "count": 8,
+     "sha256": "533f5af8adfeae50de3e48712bc2dbc43e6a5232d9b484116ff88754c9522783"
+    }
+   ]
+  },
+  {
    "name": "physxcudart",
    "file": "physxcudart_20.dll",
    "sha256": "e7b1965ab2ba441c2f4040f6203c10e7d9f02bfbb794a25d2a022d95b6f01c70",

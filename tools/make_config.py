@@ -38,6 +38,7 @@ MODULES = [
     ("apex", "APEX_release.dll", "Binaries/APEX_release.dll", 0x11200000, False),
     ("physxloader", "PhysXLoader.dll", "redist", 0x11300000, False),
     ("physxcore", "PhysXCore.dll", "redist", 0x11400000, False),
+    ("physxcooking", "PhysXCooking.dll", "redist", 0x11B00000, False),
     ("physxcudart", "physxcudart_20.dll", "redist", 0x11900000, False),
     ("physxdevice", "PhysXDevice.dll", "redist", 0x11A00000, False),
     ("libresample", "libresample.dll", "Binaries/libresample.dll", 0x12000000, False),
@@ -54,6 +55,7 @@ JUMP_TABLES = {
     "physxextensions": [0x1110DBE0, 0x11116070],
     "physxloader": [0x11307650, 0x113091D0],
     "physxcore": [0x116E7040, 0x116E74F0],
+    "physxcooking": [0x11B34F80, 0x11B352F0],
     "physxcudart": [0x11916668, 0x11918118],
     "libresample": [0x12006008, 0x12008398],
 }

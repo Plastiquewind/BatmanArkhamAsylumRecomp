@@ -15,6 +15,7 @@
     {"APEX_release.dll", NULL, 525632u, 0x8CF857CDu},
     {"PhysXLoader.dll", NULL, 70936u, 0xF438C635u},
     {"PhysXCore.dll", NULL, 4543768u, 0x5CFBB9ECu},
+    {"PhysXCooking.dll", NULL, 390424u, 0xE7AF035Cu},
     {"physxcudart_20.dll", NULL, 197912u, 0x9D8C3D5Bu},
     {"PhysXDevice.dll", NULL, 23320u, 0xAAF5D69Fu},
     {"libresample.dll", NULL, 70976u, 0xAD124966u},
@@ -36,10 +37,11 @@
         LINKED(void_image_12, "input/APEX_release.dll")
         LINKED(void_image_13, "input/PhysXLoader.dll")
         LINKED(void_image_14, "input/PhysXCore.dll")
-        LINKED(void_image_15, "input/physxcudart_20.dll")
-        LINKED(void_image_16, "input/PhysXDevice.dll")
-        LINKED(void_image_17, "input/libresample.dll")
-        LINKED(void_image_18, "input/binkw32.dll")
+        LINKED(void_image_15, "input/PhysXCooking.dll")
+        LINKED(void_image_16, "input/physxcudart_20.dll")
+        LINKED(void_image_17, "input/PhysXDevice.dll")
+        LINKED(void_image_18, "input/libresample.dll")
+        LINKED(void_image_19, "input/binkw32.dll")
 #endif
 #ifdef PE_TABLE_SYMBOLS
     LINKED_SYMBOL("ShippingPC-BmGame.exe", void_image_0)
@@ -57,8 +59,9 @@
     LINKED_SYMBOL("APEX_release.dll", void_image_12)
     LINKED_SYMBOL("PhysXLoader.dll", void_image_13)
     LINKED_SYMBOL("PhysXCore.dll", void_image_14)
-    LINKED_SYMBOL("physxcudart_20.dll", void_image_15)
-    LINKED_SYMBOL("PhysXDevice.dll", void_image_16)
-    LINKED_SYMBOL("libresample.dll", void_image_17)
-    LINKED_SYMBOL("binkw32.dll", void_image_18)
+    LINKED_SYMBOL("PhysXCooking.dll", void_image_15)
+    LINKED_SYMBOL("physxcudart_20.dll", void_image_16)
+    LINKED_SYMBOL("PhysXDevice.dll", void_image_17)
+    LINKED_SYMBOL("libresample.dll", void_image_18)
+    LINKED_SYMBOL("binkw32.dll", void_image_19)
 #endif
