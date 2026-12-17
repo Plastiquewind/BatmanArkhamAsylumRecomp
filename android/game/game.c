@@ -18,10 +18,20 @@ const size_t port_game_dll_alias_count = 0;
 
 /* Registry values the game reads, e.g. its installation directory: {"HKLM\\Software\\Vendor\\Game",
  * "InstallDir", 1 (REG_SZ), 0, PORT_GAME_ROOT}; and every key that exists, parents included. */
-const port_reg_value port_game_registry[] = { {"", "", 0, 0, ""} };
-const size_t port_game_registry_count = 0;
-const char *const port_game_registry_keys[] = { "" };
-const size_t port_game_registry_key_count = 0;
+/* PhysXLoader 2.8.1 (from the PhysX system software, which installs it in system32) loads PhysXCore.dll from
+ * "<PhysXCore Path>\v2.8.1\" under this key, unless a local-core switch (HKLM\Software\AGEIA Technologies,
+ * enableLocalPhysXCore, matched against the network adapter's MAC address) is set, which it is not here. The
+ * folder need not exist: the host resolves a library by its file name, and PhysXCore.dll is lifted. Without the
+ * value the game shows "Failed to initialise NVIDIA PhysX" and exits. */
+const port_reg_value port_game_registry[] = {
+    {"HKLM\\Software\\Ageia Technologies", "PhysXCore Path", 1u /* REG_SZ */, 0,
+     "C:\\Program Files\\NVIDIA Corporation\\PhysX\\Engine"},
+};
+const size_t port_game_registry_count = sizeof port_game_registry / sizeof port_game_registry[0];
+const char *const port_game_registry_keys[] = {
+    "HKLM\\Software\\Ageia Technologies",
+};
+const size_t port_game_registry_key_count = sizeof port_game_registry_keys / sizeof port_game_registry_keys[0];
 
 /* "key=" lines of the installation's UTF-16 text files to serve changed, e.g. PC-only prompts. */
 const port_text port_game_texts[] = { {"", "", ""} };
