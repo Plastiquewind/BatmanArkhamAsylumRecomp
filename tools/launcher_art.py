@@ -93,7 +93,7 @@ def extract_icon_from_exe():
                 bmp.extend(struct.pack('<HH', 0, 0))
                 bmp.extend(struct.pack('<I', 14 + 40))
                 bmp.extend(struct.pack('<I', 40))
-                bmp.extend(struct.pack('<ii', w, -h))
+                bmp.extend(struct.pack('<ii', w, h))
                 bmp.extend(struct.pack('<HHI', 1, 32, 0))
                 bmp.extend(struct.pack('<IIIIII', xor_size, 0, 0, 0, 0, 0))
                 bmp.extend(xor_data)
