@@ -25,7 +25,7 @@ body:
       label: Project priorities
       description: The README lists what the port is built and tested for. Other setups may work, but get less attention.
       options:
-        - label: I read the [project priorities](https://github.com/Plastiquewind/BatmanArkhamAsylumRecomp#status-and-priorities) in the README — Adreno 6xx/7xx with DXVK (Turnip), touch and gamepad, cool with a frame cap — and understand that only Adreno GPUs are supported (reports from other GPUs are closed) and that other setups get less attention.
+        - label: I read the [project priorities](https://github.com/Plastiquewind/BatmanArkhamAsylumRecomp#status-and-priorities) in the README (Turnip, touch and a physical controller, active cooling) and understand that only Adreno GPUs are supported (requests for other GPUs are closed) and that requests for passively cooled phones get less attention.
           required: true
   - type: textarea
     id: request
