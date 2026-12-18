@@ -1,6 +1,8 @@
 /* game.c of this port: the definitions port_game.h declares. */
 #include <stddef.h>
 #include <stdint.h>
+#include <string.h>
+#include <stdlib.h>
 #include "port_game.h"
 #include "asylum_objects.h"
 
@@ -54,8 +56,22 @@ void port_game_frame(void)
  * menu. */
 int port_game_state(void) { return ob_gameplay_state(); }
 
-/* 1 to make CreateFile of an existing file report it missing (leaf name), e.g. unskippable startup movies. */
-int port_game_hidden_file(const char *leaf) { (void)leaf; return 0; }
+/* The startup movies the game plays whatever its command line says:
+ * baa_logo_run_v5_h264 (the Batman: Arkham Asylum logo), UTlogo, Legal and Black.
+ * The launcher's "skip intro" (PORT_SKIP_INTRO, skipping when absent) hides them;
+ * a missing movie is one the game passes over. */
+int port_game_hidden_file(const char *leaf)
+{
+    static const char *const movies[] = {
+        "baa_logo_run_v5_h264.bik", "utlogo.bik", "legal.bik", "black.bik",
+    };
+    for (size_t i = 0; i < sizeof movies / sizeof *movies; i++)
+        if (!strcasecmp(leaf, movies[i])) {
+            const char *value = getenv("PORT_SKIP_INTRO");
+            return !value || !*value || (strcmp(value, "0") && strcmp(value, "false"));
+        }
+    return 0;
+}
 
 /* The GLES renderer's shader pairs to prelink while a map loads (FNV-1a 64 of the vertex and pixel bytecode,
  * (D3DCOLOR input mask << 8) | alpha-test variant); none until collected from devices (shader_pairs.py). */

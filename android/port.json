@@ -61,6 +61,9 @@
         "dxvk",
         "gles"
       ],
+      "intro": {
+        "default": true
+      },
       "parts": [
         {
           "id": "game",
@@ -153,25 +156,25 @@
         {
           "value": "FRA",
           "title": {
-            "en": "French"
+            "en": "Français"
           }
         },
         {
           "value": "DEU",
           "title": {
-            "en": "German"
+            "en": "Deutsch"
           }
         },
         {
           "value": "ITA",
           "title": {
-            "en": "Italian"
+            "en": "Italiano"
           }
         },
         {
           "value": "ESN",
           "title": {
-            "en": "Spanish"
+            "en": "Español"
           }
         }
       ]
@@ -421,6 +424,18 @@
       },
       "hint": {
         "en": "When the controller in use has no rumble motor (the built-in controls of many handhelds), the device itself vibrates instead."
+      }
+    },
+    {
+      "key": "crash_monitor",
+      "page": "diagnostics",
+      "type": "bool",
+      "default": "0",
+      "title": {
+        "en": "Crash monitor"
+      },
+      "hint": {
+        "en": "When the game crashes, a second process captures the reason so it can be sent in a bug report. Costs a little memory while the game runs."
       }
     }
   ],

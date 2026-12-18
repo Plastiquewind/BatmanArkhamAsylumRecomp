@@ -56,21 +56,76 @@ def backdrop(target, width=1920, height=1080):
     picture.save(target, quality=88, optimize=True)
 
 
+def extract_icon_from_exe():
+    """The game's own Windows icon (RT_ICON, largest entry) extracted from ShippingPC-BmGame.exe."""
+    import struct, io
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ext/x86-recomp-lifter/tools"))
+    import pefile
+    from PIL import Image
+
+    exe_path = Path(local_paths.game_dir()) / "Binaries/ShippingPC-BmGame.exe"
+    pe = pefile.PE(str(exe_path))
+    pe.parse_data_directories([7])
+
+    best = None
+    for rsrc_type in pe.DIRECTORY_ENTRY_RESOURCE.entries:
+        if rsrc_type.id != 3:
+            continue
+        for rsrc_id in rsrc_type.directory.entries:
+            for lang in rsrc_id.directory.entries:
+                data_rva = lang.data.struct.OffsetToData
+                data_size = lang.data.struct.Size
+                raw = pe.get_memory_mapped_image()[data_rva:data_rva + data_size]
+                if data_size < 16:
+                    continue
+                w = struct.unpack_from('<I', raw, 4)[0]
+                h = struct.unpack_from('<I', raw, 8)[0] // 2
+                if w > 512 or w < 8 or h != w:
+                    continue
+                # XOR pixel data starts after BITMAPINFOHEADER (40 bytes)
+                xor_size = w * h * 4
+                if data_size < 40 + xor_size:
+                    continue
+                xor_data = raw[40:40 + xor_size]
+                # Build a proper top-down 32-bit BMP
+                bmp = bytearray(b'BM')
+                bmp.extend(struct.pack('<I', 14 + 40 + xor_size))
+                bmp.extend(struct.pack('<HH', 0, 0))
+                bmp.extend(struct.pack('<I', 14 + 40))
+                bmp.extend(struct.pack('<I', 40))
+                bmp.extend(struct.pack('<ii', w, -h))
+                bmp.extend(struct.pack('<HHI', 1, 32, 0))
+                bmp.extend(struct.pack('<IIIIII', xor_size, 0, 0, 0, 0, 0))
+                bmp.extend(xor_data)
+                img = Image.open(io.BytesIO(bytes(bmp))).convert('RGB')
+                if best is None or img.size[0] * img.size[1] > best.size[0] * best.size[1]:
+                    best = img
+    return best
+
+
 def icon(target, size=432):
-    """The app icon's picture over the whole 108 dp adaptive canvas (432 px, xxxhdpi): Batman's head and
-    shoulders from the splash, with the head inside the 72 dp every mask shows. His ears reach the splash's top
-    edge, so rows of the wall above them are added (the top row stretched and blurred)."""
-    from PIL import Image, ImageFilter
-    image = source()
-    # The square x 224-404, y -45..135: his head (ear tips at the top edge, chin near y 120, centre x 305) inside
-    # the middle two thirds, right of the title (which ends near x 220).
-    left, top, right, bottom = 224, -45, 404, 135
-    canvas = Image.new("RGB", (image.width, image.height - top))
-    canvas.paste(image, (0, -top))
-    canvas.paste(image.crop((0, 0, image.width, 1)).resize((image.width, -top)).filter(ImageFilter.GaussianBlur(4)), (0, 0))
-    picture = canvas.crop((left, 0, right, bottom - top)).resize((size, size), Image.LANCZOS)
+    """The app icon's picture over the whole 108 dp adaptive canvas (432 px, xxxhdpi): the game's own Windows
+    icon (Batman's head from ShippingPC-BmGame.exe) centred inside the 72 dp every mask shows, with the splash's
+    sky colour filling the rest. The repository holds none of the game's art."""
+    from PIL import Image, ImageFilter, ImageEnhance
+    from pathlib import Path
+    target = Path(target)
+    image = extract_icon_from_exe()
+    if image is None:
+        raise SystemExit("Could not extract an icon from the game's executable")
+
+    # Sky colour from the splash's top edge
+    splash = source()
+    sky = splash.getpixel((splash.width - 1, 0))
+
+    canvas = Image.new("RGB", (size, size), sky)
+    # Fit the icon inside the 72 dp safe circle (302 px at 432), centred
+    fit = int(size * 0.7)
+    icon_img = image.resize((fit, fit), Image.LANCZOS)
+    canvas.paste(icon_img, ((size - fit) // 2, (size - fit) // 2))
     target.parent.mkdir(parents=True, exist_ok=True)
-    picture.save(target, optimize=True)
+    target = Path(target)
+    canvas.save(target, optimize=True)
 
 
 if __name__ == "__main__":
