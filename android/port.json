@@ -550,6 +550,41 @@
       }
     }
   ],
+  "cleanup": {
+    "categories": [
+      {
+        "id": "installers",
+        "part": "game",
+        "title": {
+          "en": "Windows installers and setup helpers (Setup, root DLLs, readmes)",
+          "ru": "Установщики и помощники установки Windows (Setup, DLL в корне, readme)",
+          "de": "Windows-Installer und Setup-Helfer (Setup, DLLs im Hauptordner, Readmes)",
+          "pl": "Instalatory i pomocnicy instalacji Windows (Setup, DLL w katalogu głównym, readme)"
+        },
+        "globs": [
+          "Setup/",
+          "installscript.vdf",
+          "*.dll",
+          "RunLauncher.bat",
+          "readme*.rtf",
+          "readme*.txt"
+        ]
+      },
+      {
+        "id": "programs",
+        "part": "game",
+        "title": {
+          "en": "The game's Windows programs and DLLs (Binaries): built into the port",
+          "ru": "Программы и DLL игры для Windows (Binaries): встроены в порт",
+          "de": "Windows-Programme und DLLs des Spiels (Binaries): im Port enthalten",
+          "pl": "Programy i biblioteki DLL gry dla Windows (Binaries): wbudowane w port"
+        },
+        "globs": [
+          "Binaries/*"
+        ]
+      }
+    ]
+  },
   "hints": {
     "gameFiles": "Game data: the installed Steam game's folder (the one that holds BmGame and Engine). The game's programs are built into the port.",
     "options": {
