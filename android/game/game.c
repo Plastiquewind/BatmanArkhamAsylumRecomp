@@ -42,8 +42,10 @@ const char *const port_game_registry_keys[] = {
 const size_t port_game_registry_key_count = sizeof port_game_registry_keys / sizeof port_game_registry_keys[0];
 
 /* "key=" lines of the installation's UTF-16 text files to serve changed, e.g. PC-only prompts. */
-const port_text port_game_texts[] = { {"", "", ""} };
-const size_t port_game_text_count = 0;
+const port_text port_game_texts[] = {
+#include "texts.inc"
+};
+const size_t port_game_text_count = sizeof port_game_texts / sizeof port_game_texts[0];
 
 /* The game thread, once a frame: poll the game's state here if the port needs it. */
 void port_game_frame(void)

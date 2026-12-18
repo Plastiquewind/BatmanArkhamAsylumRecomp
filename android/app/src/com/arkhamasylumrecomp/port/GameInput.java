@@ -20,7 +20,7 @@ import port.app.Gamepads;
  *
  *  The gamepad is XInput controller 0 (GameActivity.nativeGamepad; the host's xinput.c reports it), in the menus as
  *  well as in play: the game reads XInput everywhere and shows the pad's buttons when it sees one. An attached pad
- *  is announced before the title screen, which asks once whether a pad is connected ("Press START", else "Click to
+ *  is announced before the title screen, which asks once whether a pad is connected ("Press START", else "Tap to
  *  Start"), and the game only polls pads it has already seen connected. Each deliberate
  *  use is told to a PadUse listener (for touch controls that hide while a controller is in use). The game's rumble
  *  (XInputSetState) drives the vibrators of the pad in hand, or the device's (see rumble). */
