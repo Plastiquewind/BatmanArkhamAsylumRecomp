@@ -7,7 +7,10 @@
     "storage": "ArkhamAsylum",
     "github": "",
     "languages": [
-      "en"
+      "en",
+      "ru",
+      "de",
+      "pl"
     ],
     "allFilesAccess": true,
     "autoLaunch": false,
@@ -141,10 +144,16 @@
       "type": "choice",
       "default": "INT",
       "title": {
-        "en": "Game language"
+        "en": "Game language",
+        "ru": "Язык игры",
+        "de": "Spielsprache",
+        "pl": "Język gry"
       },
       "hint": {
-        "en": "The game's text and speech. Applied at each start; the launcher's own language is separate."
+        "en": "The game's text and speech. Applied at each start; the launcher's own language is separate.",
+        "ru": "Текст и речь. Озвучка в игре есть на английском, французском, немецком, итальянском и испанском; остальные языки показывают свой текст.",
+        "de": "Text und Sprachausgabe. Das Spiel hat Sprachausgabe auf Englisch, Französisch, Deutsch, Italienisch und Spanisch; die übrigen Sprachen zeigen ihren eigenen Text.",
+        "pl": "Tekst i mowa. Gra ma głosy po angielsku, francusku, niemiecku, włosku i hiszpańsku; pozostałe języki wyświetlają własny tekst."
       },
       "choices": [
         {
@@ -185,16 +194,25 @@
       "type": "choice",
       "default": "720",
       "title": {
-        "en": "Game resolution"
+        "en": "Game resolution",
+        "ru": "Разрешение игры",
+        "de": "Spielauflösung",
+        "pl": "Rozdzielczość gry"
       },
       "hint": {
-        "en": "The height the game draws at; the width follows the screen's shape and the game runs fullscreen. Lower is faster and cooler. \"As set in the game\" keeps the game's own 1024x768 window, with black bars."
+        "en": "The height the game draws at; the width follows the screen's shape and the game runs fullscreen. Lower is faster and cooler. \"As set in the game\" keeps the game's own 1024x768 window, with black bars.",
+        "ru": "Высота кадра, который рисует игра; ширина зависит от формы картинки ниже. Экран масштабирует кадр. Меньше — быстрее: на Adreno 650 титульный экран идёт около 60 FPS в 720p и около 37 в 1080p.",
+        "de": "Die Höhe, in der das Spiel rendert; die Breite folgt der Bildform unten. Der Bildschirm skaliert das Bild. Kleiner ist schneller: Auf Adreno 650 läuft der Titelbildschirm in 720p mit etwa 60 fps, in 1080p mit etwa 37.",
+        "pl": "Wysokość, w jakiej gra renderuje; szerokość zależy od kształtu obrazu poniżej. Ekran skaluje klatkę. Mniej znaczy szybciej: na Adreno 650 ekran tytułowy działa w 720p w ok. 60 kl./s, w 1080p w ok. 37."
       },
       "choices": [
         {
           "value": "game",
           "title": {
-            "en": "As set in the game"
+            "en": "As set in the game",
+            "ru": "Как в игре",
+            "de": "Wie im Spiel",
+            "pl": "Jak w grze"
           }
         },
         {
@@ -221,34 +239,52 @@
       "type": "choice",
       "default": "game",
       "title": {
-        "en": "Graphics quality"
+        "en": "Graphics quality",
+        "ru": "Качество графики",
+        "de": "Grafikqualität",
+        "pl": "Jakość grafiki"
       },
       "hint": {
-        "en": "Detail level, shadows, ambient occlusion, motion blur, depth of field, lens flares, distortion and texture filtering. Applied at each start; \"As set in the game\" keeps the game's own values."
+        "en": "Detail level, shadows, ambient occlusion, motion blur, depth of field, lens flares, distortion and texture filtering. Applied at each start; \"As set in the game\" keeps the game's own values.",
+        "ru": "Детализация, тени, затенение окружения, размытие движения, глубина резкости, лучи света, отражения. Применяется при каждом запуске; «Как в игре» оставляет решение меню самой игры.",
+        "de": "Detailstufe, Schatten, Umgebungsverdeckung, Bewegungsunschärfe, Tiefenschärfe, Lichtstrahlen, Spiegelungen. Gilt bei jedem Start; „Wie im Spiel“ überlässt es dem Menü des Spiels.",
+        "pl": "Poziom szczegółów, cienie, okluzja otoczenia, rozmycie ruchu, głębia ostrości, promienie światła, odbicia. Stosowane przy każdym uruchomieniu; „Jak w grze” zostawia decyzję menu gry."
       },
       "choices": [
         {
           "value": "game",
           "title": {
-            "en": "As set in the game"
+            "en": "As set in the game",
+            "ru": "Как в игре",
+            "de": "Wie im Spiel",
+            "pl": "Jak w grze"
           }
         },
         {
           "value": "low",
           "title": {
-            "en": "Low (fastest)"
+            "en": "Low (fastest)",
+            "ru": "Низкое (быстрее всего)",
+            "de": "Niedrig (am schnellsten)",
+            "pl": "Niska (najszybciej)"
           }
         },
         {
           "value": "medium",
           "title": {
-            "en": "Medium"
+            "en": "Medium",
+            "ru": "Среднее",
+            "de": "Mittel",
+            "pl": "Średnia"
           }
         },
         {
           "value": "high",
           "title": {
-            "en": "High"
+            "en": "High",
+            "ru": "Высокое",
+            "de": "Hoch",
+            "pl": "Wysoka"
           }
         }
       ]
@@ -259,10 +295,16 @@
       "type": "choice",
       "default": "60",
       "title": {
-        "en": "Frame rate limit"
+        "en": "Frame rate limit",
+        "ru": "Ограничение частоты кадров",
+        "de": "Bildratenbegrenzung",
+        "pl": "Limit klatek na sekundę"
       },
       "hint": {
-        "en": "A lower limit gives steadier frame pacing, less heat and longer battery life. Never above the screen's refresh rate."
+        "en": "A lower limit gives steadier frame pacing, less heat and longer battery life. Never above the screen's refresh rate.",
+        "ru": "Меньший предел даёт более ровную смену кадров, меньше нагрева и дольше работу от батареи. Не выше частоты обновления экрана.",
+        "de": "Eine niedrigere Grenze ergibt gleichmäßigere Bildabstände, weniger Wärme und längere Akkulaufzeit. Nie über der Bildwiederholrate des Bildschirms.",
+        "pl": "Niższy limit daje równiejsze tempo klatek, mniej ciepła i dłuższą pracę na baterii. Nigdy powyżej częstotliwości odświeżania ekranu."
       },
       "choices": [
         {
@@ -284,7 +326,10 @@
         {
           "value": "display",
           "title": {
-            "en": "The screen's highest refresh rate"
+            "en": "The screen's highest refresh rate",
+            "ru": "Наибольшая частота экрана",
+            "de": "Höchste Bildwiederholrate des Bildschirms",
+            "pl": "Najwyższa częstotliwość ekranu"
           }
         }
       ]
@@ -295,31 +340,46 @@
       "type": "choice",
       "default": "0",
       "title": {
-        "en": "FPS counter in the top left corner of the game (every renderer)"
+        "en": "FPS counter in the top left corner of the game (every renderer)",
+        "ru": "Счётчик FPS в левом верхнем углу игры (в любом режиме рендера)",
+        "de": "FPS-Anzeige oben links im Spiel (mit jedem Renderer)",
+        "pl": "Licznik FPS w lewym górnym rogu gry (w każdym trybie renderowania)"
       },
       "choices": [
         {
           "value": "0",
           "title": {
-            "en": "Off"
+            "en": "Off",
+            "ru": "Выключен",
+            "de": "Aus",
+            "pl": "Wyłączony"
           }
         },
         {
           "value": "3",
           "title": {
-            "en": "Frame rate only"
+            "en": "Frame rate only",
+            "ru": "Только частота кадров",
+            "de": "Nur Bildrate",
+            "pl": "Tylko liczba klatek"
           }
         },
         {
           "value": "1",
           "title": {
-            "en": "Frame rate and frame times"
+            "en": "Frame rate and frame times",
+            "ru": "Частота и время кадров",
+            "de": "Bildrate und Bildzeiten",
+            "pl": "Liczba i czasy klatek"
           }
         },
         {
           "value": "2",
           "title": {
-            "en": "Frame rate, frame times and the system: CPU and its clocks, the game's load, GPU and driver, memory, thermal state, battery, screen"
+            "en": "Frame rate, frame times and the system: CPU and its clocks, the game's load, GPU and driver, memory, thermal state, battery, screen",
+            "ru": "Частота и время кадров, а также система: процессор и его частоты, нагрузка игры, видеоускоритель и драйвер, память, тепловое состояние, батарея, экран",
+            "de": "Bildrate, Bildzeiten und das System: CPU und Takte, Last des Spiels, GPU und Treiber, Speicher, thermischer Zustand, Akku, Bildschirm",
+            "pl": "Liczba i czasy klatek oraz system: procesor i jego taktowanie, obciążenie gry, GPU i sterownik, pamięć, stan termiczny, bateria, ekran"
           }
         }
       ]
@@ -330,28 +390,43 @@
       "type": "choice",
       "default": "auto",
       "title": {
-        "en": "On-screen controls"
+        "en": "On-screen controls",
+        "ru": "Экранное управление",
+        "de": "Bildschirmsteuerung",
+        "pl": "Sterowanie ekranowe"
       },
       "hint": {
-        "en": "When to show the on-screen gamepad. Auto hides it in the main menu, the pause menu and while a physical controller is in use; Always visible keeps it in those menus too. Menus take touches either way."
+        "en": "When to show the on-screen gamepad. Auto hides it in the main menu, the pause menu and while a physical controller is in use; Always visible keeps it in those menus too. Menus take touches either way.",
+        "ru": "Когда показывать экранный геймпад. «Авто» скрывает его в меню и пока используется физический геймпад; «Всегда показывать» оставляет его и в меню. Меню принимают касания в любом случае.",
+        "de": "Wann das Bildschirm-Gamepad angezeigt wird. „Automatisch“ blendet es in Menüs und solange ein echter Controller benutzt wird aus; „Immer sichtbar“ zeigt es auch in Menüs. Menüs nehmen Berührungen in jedem Fall an.",
+        "pl": "Kiedy pokazywać ekranowy gamepad. „Automatycznie” ukrywa go w menu i gdy używany jest fizyczny kontroler; „Zawsze widoczne” pokazuje go także w menu. Menu przyjmują dotyk w każdym przypadku."
       },
       "choices": [
         {
           "value": "auto",
           "title": {
-            "en": "Auto (hide while a controller is in use)"
+            "en": "Auto (hide while a controller is in use)",
+            "ru": "Авто (скрывать при использовании геймпада)",
+            "de": "Automatisch (ausblenden, solange ein Controller benutzt wird)",
+            "pl": "Automatycznie (ukryj, gdy używany jest kontroler)"
           }
         },
         {
           "value": "visible",
           "title": {
-            "en": "Always visible"
+            "en": "Always visible",
+            "ru": "Всегда показывать",
+            "de": "Immer sichtbar",
+            "pl": "Zawsze widoczne"
           }
         },
         {
           "value": "hidden",
           "title": {
-            "en": "Always hidden"
+            "en": "Always hidden",
+            "ru": "Всегда скрывать",
+            "de": "Immer ausgeblendet",
+            "pl": "Zawsze ukryte"
           }
         }
       ]
@@ -366,10 +441,16 @@
       "step": 5,
       "unit": "%",
       "title": {
-        "en": "On-screen controls opacity"
+        "en": "On-screen controls opacity",
+        "ru": "Прозрачность экранного управления",
+        "de": "Deckkraft der Bildschirmsteuerung",
+        "pl": "Krycie sterowania ekranowego"
       },
       "hint": {
-        "en": "Opacity of the on-screen controls; 100% is fully visible."
+        "en": "Opacity of the on-screen controls; 100% is fully visible.",
+        "ru": "Непрозрачность экранного управления; 100% — полностью видно.",
+        "de": "Deckkraft der Bildschirmsteuerung; 100 % ist voll sichtbar.",
+        "pl": "Krycie sterowania ekranowego; 100% to pełna widoczność."
       }
     },
     {
@@ -378,22 +459,34 @@
       "type": "choice",
       "default": "stick",
       "title": {
-        "en": "On-screen camera control"
+        "en": "On-screen camera control",
+        "ru": "Управление камерой на экране",
+        "de": "Kamerasteuerung auf dem Bildschirm",
+        "pl": "Sterowanie kamerą na ekranie"
       },
       "hint": {
-        "en": "How a finger on the right side of the screen turns the camera: a virtual right stick where it lands, or swipes that turn the view as far as the finger moves."
+        "en": "How a finger on the right side of the screen turns the camera: a virtual right stick where it lands, or swipes that turn the view as far as the finger moves.",
+        "ru": "Как палец в правой части экрана поворачивает камеру: виртуальный правый стик там, где он коснулся, или свайпы, которые поворачивают вид тем быстрее, чем быстрее движется палец, и останавливают его, когда палец замирает.",
+        "de": "Wie ein Finger auf der rechten Bildschirmseite die Kamera dreht: ein virtueller rechter Stick, wo er aufsetzt, oder Wischen, das die Ansicht so schnell dreht, wie sich der Finger bewegt, und anhält, wenn er ruht.",
+        "pl": "Jak palec po prawej stronie ekranu obraca kamerę: wirtualna prawa gałka tam, gdzie dotknie, lub przesunięcia, które obracają widok tak szybko, jak porusza się palec, i zatrzymują go, gdy palec się zatrzyma."
       },
       "choices": [
         {
           "value": "stick",
           "title": {
-            "en": "Virtual right stick"
+            "en": "Virtual right stick",
+            "ru": "Виртуальный правый стик",
+            "de": "Virtueller rechter Stick",
+            "pl": "Wirtualna prawa gałka"
           }
         },
         {
           "value": "swipe",
           "title": {
-            "en": "Swipes"
+            "en": "Swipes",
+            "ru": "Свайпы",
+            "de": "Wischen",
+            "pl": "Przesunięcia"
           }
         }
       ]
@@ -408,10 +501,16 @@
       "step": 10,
       "unit": "%",
       "title": {
-        "en": "Camera sensitivity"
+        "en": "Camera sensitivity",
+        "ru": "Чувствительность камеры",
+        "de": "Kameraempfindlichkeit",
+        "pl": "Czułość kamery"
       },
       "hint": {
-        "en": "How fast the right stick turns the camera: on a controller, and on screen with the virtual right stick or swipes. Lower it for slower, finer camera turns."
+        "en": "How fast the right stick turns the camera: on a controller, and on screen with the virtual right stick or swipes. Lower it for slower, finer camera turns.",
+        "ru": "Как быстро правый стик поворачивает камеру — на геймпаде, а на экране виртуальным правым стиком или свайпами. Уменьшите, чтобы камера поворачивалась медленнее и точнее.",
+        "de": "Wie schnell der rechte Stick die Kamera dreht: am Controller und auf dem Bildschirm mit dem virtuellen rechten Stick oder durch Wischen. Niedriger für langsamere, feinere Kameradrehungen.",
+        "pl": "Jak szybko prawy drążek obraca kamerę: na kontrolerze oraz na ekranie wirtualną prawą gałką lub przesunięciami. Zmniejsz, aby kamera obracała się wolniej i precyzyjniej."
       }
     },
     {
@@ -420,10 +519,16 @@
       "type": "bool",
       "default": "1",
       "title": {
-        "en": "Rumble through the device"
+        "en": "Rumble through the device",
+        "ru": "Вибрация самого устройства",
+        "de": "Vibration über das Gerät",
+        "pl": "Wibracje urządzenia"
       },
       "hint": {
-        "en": "When the controller in use has no rumble motor (the built-in controls of many handhelds), the device itself vibrates instead."
+        "en": "When the controller in use has no rumble motor (the built-in controls of many handhelds), the device itself vibrates instead.",
+        "ru": "Если у используемого геймпада нет вибромотора (встроенное управление многих консолей), вибрирует само устройство.",
+        "de": "Hat der verwendete Controller keinen Vibrationsmotor (die eingebaute Steuerung vieler Handhelds), vibriert stattdessen das Gerät selbst.",
+        "pl": "Gdy używany kontroler nie ma silnika wibracji (wbudowane sterowanie wielu konsol przenośnych), zamiast niego wibruje samo urządzenie."
       }
     },
     {
@@ -432,17 +537,26 @@
       "type": "bool",
       "default": "0",
       "title": {
-        "en": "Crash monitor"
+        "en": "Crash monitor",
+        "ru": "Монитор вылетов",
+        "de": "Absturzmonitor",
+        "pl": "Monitor awarii"
       },
       "hint": {
-        "en": "When the game crashes, a second process captures the reason so it can be sent in a bug report. Costs a little memory while the game runs."
+        "en": "When the game crashes, a second process captures the reason so it can be sent in a bug report. Costs a little memory while the game runs.",
+        "ru": "После вылета показывает его причину и предлагает журнал. Всю игру держит второй процесс Android (около 30 МБ памяти); включайте, чтобы сообщить о вылете.",
+        "de": "Zeigt nach einem Absturz den Grund und bietet das Protokoll an. Hält während des ganzen Spiels einen zweiten Android-Prozess (etwa 30 MB Speicher); zum Melden eines Absturzes einschalten.",
+        "pl": "Po awarii pokazuje jej przyczynę i proponuje dziennik. Przez całą grę utrzymuje drugi proces Androida (około 30 MB pamięci); włącz, aby zgłosić awarię."
       }
     }
   ],
   "hints": {
     "gameFiles": "Game data: the installed Steam game's folder (the one that holds BmGame and Engine). The game's programs are built into the port.",
     "options": {
-      "en": "The game's other settings are in its own Options menu. Language, resolution, graphics and the frame rate limit chosen here replace the game's values at every start."
+      "en": "The game's other settings are in its own Options menu. Language, resolution, graphics and the frame rate limit chosen here replace the game's values at every start.",
+      "ru": "Остальные настройки — в меню «Настройки» самой игры. Язык, разрешение, графика и ограничение кадров, выбранные здесь, заменяют значения игры при каждом запуске.",
+      "de": "Die übrigen Einstellungen sind im Optionsmenü des Spiels. Hier gewählte Sprache, Auflösung, Grafik und Bildratenbegrenzung ersetzen bei jedem Start die Werte des Spiels.",
+      "pl": "Pozostałe ustawienia są w menu opcji gry. Wybrany tu język, rozdzielczość, grafika i limit klatek zastępują wartości gry przy każdym uruchomieniu."
     }
   }
 }
