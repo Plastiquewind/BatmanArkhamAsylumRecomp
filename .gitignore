@@ -4,6 +4,8 @@ generated/
 analysis/
 game_pc/
 research/
+# Working notes and tickets.
+/backlog/
 # This machine and the release key.
 local.json
 keys/
