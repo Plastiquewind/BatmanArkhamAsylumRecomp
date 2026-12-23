@@ -19,6 +19,11 @@ uint32_t ob_bool_mask(uint32_t property);
 int ob_read_bool(uint32_t object, uint32_t property);
 void ob_probe_tick(void);
 
+/* The right stick's camera speed in percent of the game's own, for a change while it runs: any thread sets it, the
+ * game thread's next tick puts it into the key bindings. */
+void ob_camera_speed(int percent);
+void ob_camera_tick(void);
+
 /* The player's situation, polled on the game thread (ob_gameplay_tick) and read from any thread. */
 enum {
     OB_STATE_UNKNOWN = -1,

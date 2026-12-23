@@ -1,4 +1,5 @@
 /* game.c of this port: the definitions port_game.h declares. */
+#include <jni.h>
 #include <stddef.h>
 #include <stdint.h>
 #include <string.h>
@@ -52,6 +53,14 @@ void port_game_frame(void)
 {
     ob_probe_tick();
     ob_gameplay_tick();
+    ob_camera_tick();
+}
+
+/* camera_sensitivity from the menu over the running game (GameActivity). */
+JNIEXPORT void JNICALL PORT_JNI(GameActivity, nativeCameraSpeed)(JNIEnv *env, jclass type, jint percent)
+{
+    (void)env; (void)type;
+    ob_camera_speed(percent);
 }
 
 /* PORT_STATE_* bits from the game's objects (asylum_objects.c); the touch pad hides in the front end and the pause

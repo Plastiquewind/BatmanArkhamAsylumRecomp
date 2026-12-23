@@ -106,6 +106,12 @@ final class GameInput {
         deviceRumble = throughDevice;
     }
 
+    /** The launcher's device_rumble, changed while the game runs. */
+    void deviceRumble(boolean on) {
+        if (!on) rumble(0);
+        deviceRumble = on;
+    }
+
     private final Runnable rumblePoll = new Runnable() {
         @Override public void run() {
             rumble(padPresent ? GameActivity.nativeRumble() : 0);
