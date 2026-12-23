@@ -24,6 +24,7 @@ import port.app.FpsCounter;
 import port.app.FpsOverlay;
 import port.app.MenuOption;
 import port.app.OverlayMenu;
+import port.app.PadLayouts;
 import port.app.SystemInfo;
 import port.app.TouchPad;
 
@@ -127,6 +128,8 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
         pad.latchBlockedBy = TouchPad.LT;
         /* touch_camera: the right stick where the finger lands ("stick") or the finger's swipe ("swipe") */
         pad.camera = TouchPad.Options.camera(android.system.Os.getenv("PORT_OPTION_TOUCH_CAMERA"));
+        /* The player's own layout, next to the saves in userdata, so a copy of that folder has it too. */
+        pad.layouts = new PadLayouts(new File(getExternalFilesDir(null), "userdata/touch-layout.txt"));
         touchPad = new TouchPad(this, new TouchPad.Host() {
             @Override public int gameState() { return nativeTouchPadState(); }
             @Override public void pad(boolean active, int buttons, int leftTrigger, int rightTrigger, int lx, int ly, int rx, int ry) {
@@ -284,6 +287,7 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
                 touchPad.preview(on);
                 return true;
             }
+            @Override public TouchPad pad() { return touchPad; }
             @Override public void gameKey(KeyEvent event) { GameActivity.this.gameKey(event); }
             @Override public boolean free(int left, int top, int right, int bottom) { return touchPad.free(left, top, right, bottom); }
         });
