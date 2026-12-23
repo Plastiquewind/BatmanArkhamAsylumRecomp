@@ -122,7 +122,8 @@ and attaches it to the latest release.
 2. Copy the installed Steam game's folder, the one that holds `BmGame`, to the device, for example to
    `/sdcard/ArkhamAsylum/game`, or pack it into a ZIP. `Binaries` and `Online` are not needed. In the launcher
    choose the folder or the ZIP on the **Game** page.
-3. **Play**. The launcher's pages set the renderer, the game language, the frame rate limit and FPS counter, the
+3. **Play**. The launcher's pages set the renderer, the game language, the resolution and graphics quality (a preset, or
+   Custom with each setting on its own; the game itself has no graphics menu), the frame rate limit and FPS counter, the
    touch controls, their opacity and rumble, and the crash monitor. The game's settings, saves and logs are in
    `Android/data/com.arkhamasylumrecomp.port/files/userdata` (`arkhamasylum.log`).
 

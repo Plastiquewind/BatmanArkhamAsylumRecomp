@@ -156,6 +156,10 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
 
     /** The frame cap: the launcher's "fps_limit" (a number, or "display" for the screen's highest rate), never
      *  above the screen's highest rate; 60 without the launcher. The host limits frames to it with every renderer. */
+    private static String option(String key) {
+        return android.system.Os.getenv("PORT_OPTION_" + key.toUpperCase(java.util.Locale.ROOT));
+    }
+
     private int fpsLimit() { return fpsLimit(android.system.Os.getenv("PORT_OPTION_FPS_LIMIT")); }
 
     private int fpsLimit(String chosen) {
@@ -192,11 +196,12 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
         try {
             if (AsylumConfig.prepare(userdata)) android.util.Log.i(PortConfig.LOG_TAG, "UserEngine.ini written (language)");
             /* The launcher's resolution, graphics, language and frame cap go into the game's own settings; "game"
-               (or a start without the launcher) leaves the values of the game's own menu. */
+               (or a start without the launcher) leaves the game's resolution and restores its graphics settings. */
             int written = AsylumConfig.apply(userdata, android.system.Os.getenv("PORT_OPTION_RESOLUTION"),
-                android.system.Os.getenv("PORT_OPTION_GRAPHICS"), android.system.Os.getenv("PORT_OPTION_GAME_LANGUAGE"),
+                android.system.Os.getenv("PORT_OPTION_GAME_LANGUAGE"),
                 /* The menu can raise the cap while the game runs: its own smoother then allows the display's rate. */
                 launch != null && launch.overlayMenu() ? fpsLimit("display") : fpsLimit(), displayWidth, displayHeight);
+            written += AsylumConfig.graphics(userdata, GameActivity::option);
             String camera = android.system.Os.getenv("PORT_OPTION_CAMERA_SENSITIVITY");
             try {
                 if (camera != null && !camera.trim().isEmpty() && AsylumConfig.cameraSpeed(userdata, Integer.parseInt(camera.trim()))) ++written;

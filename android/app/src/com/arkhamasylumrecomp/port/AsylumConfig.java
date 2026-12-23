@@ -15,6 +15,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.UnaryOperator;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -29,8 +30,8 @@ import java.util.regex.Pattern;
  *
  *  The launcher's options (port.json "resolution", "graphics", "game_language", "fps_limit") then go into
  *  BmEngine.ini (what the game reads) and UserEngine.ini (the layer the game merges in when it regenerates
- *  BmEngine.ini), and "camera_sensitivity" into BmInput.ini. "game" leaves the game's values, so its own menu
- *  stays in charge. */
+ *  BmEngine.ini), and "camera_sensitivity" into BmInput.ini. "game" leaves the game's
+ *  resolution and gives the graphics settings their original values back (GraphicsRecord). */
 final class AsylumConfig {
     static final String CONFIG = "Documents/Square Enix/Batman Arkham Asylum GOTY/BmGame/Config";
     static final String LANGUAGE = "Int";
@@ -98,9 +99,9 @@ final class AsylumConfig {
     }
 
     /** [SystemSettings] for the render resolution (a height; the width follows the display's shape, as in the
-     *  host's mode list) and the graphics preset; empty when both are "game" or unknown. With a resolution the game
+     *  host's mode list); empty when it is "game" or unknown. With a resolution the game
      *  runs fullscreen: windowed, it keeps its window centred on the desktop. */
-    static Map<String, String> video(String resolution, String graphics, int displayWidth, int displayHeight) {
+    static Map<String, String> video(String resolution, int displayWidth, int displayHeight) {
         LinkedHashMap<String, String> values = new LinkedHashMap<>();
         int[] size = resolution(resolution, displayWidth, displayHeight);
         if (size != null) {
@@ -109,7 +110,6 @@ final class AsylumConfig {
             values.put("ScreenPercentage", "100.000000");
             values.put("Fullscreen", "True");
         }
-        values.putAll(graphics(graphics));
         return values;
     }
 
@@ -139,16 +139,75 @@ final class AsylumConfig {
         return v;
     }
 
+    /** The launcher's own settings ("graphics" = custom), each from its option; a value it does not offer counts as the
+     *  Medium one, which is also where every option starts. */
+    static Map<String, String> custom(UnaryOperator<String> option) {
+        LinkedHashMap<String, String> v = new LinkedHashMap<>();
+        String shadows = one(option, "gfx_shadows", "medium", "off", "low", "high");
+        boolean lit = !"off".equals(shadows);
+        v.put("DynamicShadows", lit ? "True" : "False");
+        v.put("LightEnvironmentShadows", lit ? "True" : "False");
+        v.put("MaxShadowResolution", "high".equals(shadows) ? "1024" : "medium".equals(shadows) ? "512" : "256");
+        v.put("DetailMode", one(option, "gfx_detail", "1", "0", "2"));
+        v.put("MaxAnisotropy", one(option, "gfx_anisotropy", "4", "2", "8", "16"));
+        v.put("AmbientOcclusion", on(option, "gfx_ambient_occlusion", false));
+        v.put("Bloom", on(option, "gfx_bloom", true));
+        v.put("DepthOfField", on(option, "gfx_depth_of_field", true));
+        v.put("MotionBlur", on(option, "gfx_motion_blur", false));
+        v.put("LensFlares", on(option, "gfx_lens_flares", true));
+        v.put("Distortion", on(option, "gfx_distortion", true));
+        /* The game has no FXAA; its Direct3D 9 code turns a mode the driver refuses off by itself. */
+        v.put("MaxMultisamples", one(option, "gfx_antialiasing", "1", "2", "4"));
+        return v;
+    }
+
+    /** How much smaller the world's textures are: 1, 2 or 4. Only with custom settings. */
+    static int textureDivisor(UnaryOperator<String> option) {
+        if (!"custom".equals(option.apply("graphics"))) return 1;
+        String textures = one(option, "gfx_textures", "game", "medium", "low");
+        return "low".equals(textures) ? 4 : "medium".equals(textures) ? 2 : 1;
+    }
+
+    private static String one(UnaryOperator<String> option, String key, String normal, String... others) {
+        String value = option.apply(key);
+        return value != null && Arrays.asList(others).contains(value) ? value : normal;
+    }
+
+    private static String on(UnaryOperator<String> option, String key, boolean normal) {
+        String value = option.apply(key);
+        return (value == null || value.isEmpty() ? normal : "1".equals(value) || "true".equals(value)) ? "True" : "False";
+    }
+
+    /** The graphics choice, a preset or the player's own settings, into both files; "game" gives them their original
+     *  values back. option reads a launcher option by key. Returns how many files changed. */
+    static int graphics(File userdata, UnaryOperator<String> option) throws IOException {
+        String choice = option.apply("graphics");
+        Map<String, String> wanted = "custom".equals(choice) ? custom(option) : graphics(choice);
+        return new GraphicsRecord(new File(userdata, CONFIG), new File(userdata, "graphics-originals.properties"),
+            "BmEngine.ini", "UserEngine.ini", shipped(), Arrays.asList(graphics("low"), graphics("medium"), graphics("high")))
+            .apply(wanted, textureDivisor(option));
+    }
+
+    /** What the game's DefaultEngine.ini and BaseEngine.ini give these keys. */
+    static Map<String, String> shipped() {
+        LinkedHashMap<String, String> v = new LinkedHashMap<>(graphics("high"));
+        v.put("MaxAnisotropy", "4");
+        v.put("Bloom", "True");
+        v.put("MaxShadowResolution", "512");
+        v.put("MaxMultisamples", "1");
+        return v;
+    }
+
     /** The localization folders of BmGame/Localization the launcher offers (port.json "game_language"). */
     static final String[] LANGUAGES = {"INT", "FRA", "DEU", "ITA", "ESN"};
 
     /** Applies the options to BmEngine.ini and UserEngine.ini; returns how many files changed. fps: the port's
      *  frame cap; the game's own smoother (MaxSmoothedFrameRate 62) would stop a higher one first, so its ceiling
      *  becomes the cap + 2 (62 at or below 60). 0 leaves it. */
-    static int apply(File userdata, String resolution, String graphics, String language, int fps,
+    static int apply(File userdata, String resolution, String language, int fps,
                      int displayWidth, int displayHeight) throws IOException {
         Map<String, Map<String, String>> sections = new LinkedHashMap<>();
-        Map<String, String> video = video(resolution, graphics, displayWidth, displayHeight);
+        Map<String, String> video = video(resolution, displayWidth, displayHeight);
         if (!video.isEmpty()) sections.put("SystemSettings", video);
         LinkedHashMap<String, String> engine = new LinkedHashMap<>();
         if (language != null && Arrays.asList(LANGUAGES).contains(language)) engine.put("Language", language);
