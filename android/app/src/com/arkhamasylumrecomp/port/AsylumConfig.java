@@ -131,7 +131,7 @@ final class AsylumConfig {
         String[] keys = {"DetailMode", "DynamicShadows", "LightEnvironmentShadows", "MotionBlur", "DepthOfField",
             "AmbientOcclusion", "LensFlares", "Distortion", "MaxShadowResolution", "MaxAnisotropy"};
         String[] values;
-        if ("low".equals(preset)) values = new String[]{"0", "False", "False", "False", "False", "False", "False", "False", "256", "2"};
+        if ("low".equals(preset)) values = new String[]{"0", "False", "False", "False", "True", "False", "False", "False", "256", "2"};
         else if ("medium".equals(preset)) values = new String[]{"1", "True", "True", "False", "True", "False", "True", "True", "512", "4"};
         else if ("high".equals(preset)) values = new String[]{"2", "True", "True", "True", "True", "True", "True", "True", "1024", "8"};
         else return v;
@@ -178,13 +178,21 @@ final class AsylumConfig {
         return (value == null || value.isEmpty() ? normal : "1".equals(value) || "true".equals(value)) ? "True" : "False";
     }
 
+    /** The low preset as builds up to 0.2.0 wrote it, without depth of field. That also switched off the game's colour
+     *  grading, so the preset keeps it on now; installs that still carry the old values have to be recognised. */
+    static Map<String, String> earlierLow() {
+        LinkedHashMap<String, String> v = new LinkedHashMap<>(graphics("low"));
+        v.put("DepthOfField", "False");
+        return v;
+    }
+
     /** The graphics choice, a preset or the player's own settings, into both files; "game" gives them their original
      *  values back. option reads a launcher option by key. Returns how many files changed. */
     static int graphics(File userdata, UnaryOperator<String> option) throws IOException {
         String choice = option.apply("graphics");
         Map<String, String> wanted = "custom".equals(choice) ? custom(option) : graphics(choice);
         return new GraphicsRecord(new File(userdata, CONFIG), new File(userdata, "graphics-originals.properties"),
-            "BmEngine.ini", "UserEngine.ini", shipped(), Arrays.asList(graphics("low"), graphics("medium"), graphics("high")))
+            "BmEngine.ini", "UserEngine.ini", shipped(), Arrays.asList(earlierLow(), graphics("medium"), graphics("high")))
             .apply(wanted, textureDivisor(option));
     }
 
