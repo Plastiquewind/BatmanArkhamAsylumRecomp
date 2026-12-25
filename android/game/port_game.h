@@ -37,6 +37,9 @@
 /* FMOD Ex's DirectSound output counts only the devices DirectSoundEnumerate lists with a GUID, skipping the primary
  * entry; without one it finds no driver and the game plays no sound of its own (only Bink movies are heard). */
 #define PORT_DSOUND_ENDPOINT 1
+/* On PanVK a signal wakes only the waits on its object (threads.c), as in the Arkham City port (same engine family).
+ * Not measured in this game yet; VOID_TARGETED_WAKES=0 in userdata/env.txt turns it off. */
+#define PORT_TARGETED_WAKES_PANVK 1
 
 /* ------------------------------------------------------------- tables */
 /* System DLLs the host answers itself besides its own list (pe.c): no file is looked for. */
