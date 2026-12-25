@@ -53,7 +53,7 @@ body:
     id: gpu
     attributes:
       label: GPU
-      description: The launcher's Diagnostics page shows it on the GPU line. Phones with a Snapdragon chip have an Adreno GPU; most with a MediaTek, Google Tensor or older Exynos chip have a Mali one.
+      description: The launcher's Diagnostics page shows it on the GPU line. Phones with a Snapdragon chip have an Adreno GPU. Most phones with a MediaTek, Google Tensor or older Exynos chip have a Mali one.
       options:
         - Adreno
         - Mali or Immortalis (experimental)
@@ -82,4 +82,4 @@ body:
     id: save
     attributes:
       label: Save file
-      description: Optional. If the problem depends on your progress or on a particular save, put the save files from `Android/data/com.arkhamasylumrecomp.port/files/userdata` in a ZIP and drag it here, so the problem can be reproduced. Skip it when the problem has nothing to do with a save. Saves are public on this page. Skip it when the problem has nothing to do with a save. Saves are public on this page.
+      description: Optional. If the problem depends on your progress or on a particular save, put the save files from `Android/data/com.arkhamasylumrecomp.port/files/userdata` in a ZIP and drag it here, so the problem can be reproduced. Skip it when the problem has nothing to do with a save. Saves are public on this page.
