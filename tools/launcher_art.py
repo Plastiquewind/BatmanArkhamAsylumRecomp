@@ -41,8 +41,10 @@ def widened(image, width, height, feather=0.08):
     return picture
 
 
-def splash(target, width=1920, height=1080):
-    """The loading screen on Android, from Play until the game's first frame."""
+def splash(target, width=2880, height=1080):
+    """The loading screen on Android, from Play until the game's first frame. GameActivity scales it to fill the
+    screen and crops the rest, so it is wider (24:9) than any phone: only the wall at the sides is cut, never the
+    title or Batman's head."""
     picture = widened(source(), width, height)
     target.parent.mkdir(parents=True, exist_ok=True)
     picture.save(target, quality=90, optimize=True)
