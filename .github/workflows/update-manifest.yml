@@ -27,8 +27,10 @@ jobs:
         with:
           submodules: true
 
-      - name: Set up Java 17
-        uses: actions/setup-java@v4
+      # apksigner reads the signing certificate: build-tools 36.0.0 on Java 17, the pair the ports are built with.
+      # The runner's newest build-tools under its default Java failed to verify release APKs and left the signer out
+      # of update.json without failing; --require-signer below makes such a run fail instead.
+      - uses: actions/setup-java@v4
         with:
           distribution: zulu
           java-version: "17"
@@ -45,9 +47,8 @@ jobs:
         run: |
           script=tools/update_manifest.py
           [ -f "$script" ] || script=ext/android-port-launcher/tools/update_manifest.py
-          python3 "$script" --repo "$GITHUB_REPOSITORY" --state-from-releases \
-            --build-tools "$ANDROID_HOME/build-tools/36.0.0" \
-            --out "$RUNNER_TEMP/update.json" --state "$RUNNER_TEMP/versions.json"
+          python3 "$script" --repo "$GITHUB_REPOSITORY" --state-from-releases --require-signer \
+            --build-tools "$ANDROID_HOME/build-tools/36.0.0" --out "$RUNNER_TEMP/update.json" --state "$RUNNER_TEMP/versions.json"
 
       - name: Attach to the latest release
         env:
