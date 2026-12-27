@@ -16,6 +16,17 @@
     "autoLaunch": false,
     "adrenoOnly": true,
     "overlayMenu": true,
+    "steam": {
+      "appId": 35140,
+      "depots": {
+        "game": [
+          35141
+        ]
+      },
+      "tested": {
+        "35141": "873843482869406112"
+      }
+    },
     "processes": {
       "launcher": ":launcher"
     },
@@ -81,6 +92,10 @@
             "BmGame/Localization/",
             "BmGame/Config/",
             "Engine/Config/"
+          ],
+          "needed": [
+            "BmGame/",
+            "Engine/"
           ],
           "mount": true
         }

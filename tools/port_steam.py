@@ -31,7 +31,7 @@ body = body[:table]
 # Accessors are cdecl with no arguments: RET(o, 0) already pops only the return address.
 for name in names:
     body += f'static const void_shim steam_acc_{name} VOID_SHIM_SECTION = {{ "steam_api.dll", "{name}", 0, acc_{name} }};\n'
-ans = answers[answers.index('static uint32_t guest_str'):]
+ans = answers[answers.index('/* Who plays:'):]
 ans = ans.replace('hle_guest_strdup(s)', 'void_gstrdup(s)')
 # Remote Storage (the game's saves) is answered by files: ext/android-win32-d3d9-host/host/steam_storage.c.
 NL = chr(10)
