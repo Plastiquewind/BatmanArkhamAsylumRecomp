@@ -128,11 +128,34 @@ and attaches it to the latest release.
 1. Install the APK (Android 11+, arm64-v8a): `adb install -r --no-incremental build/apk/arkhamasylum.apk`.
 2. Copy the installed Steam game's folder, the one that holds `BmGame`, to the device, for example to
    `/sdcard/ArkhamAsylum/game`, or pack it into a ZIP. `Binaries` and `Online` are not needed. In the launcher
-   choose the folder or the ZIP on the **Game** page.
+   choose the folder or the ZIP on the **Game** page. Or let the launcher download the game, see
+   [Steam](#steam-optional).
 3. **Play**. The launcher's pages set the renderer, the game language, the resolution and graphics quality (a preset, or
    Custom with each setting on its own; the game itself has no graphics menu), the frame rate limit and FPS counter, the
    touch controls, their opacity and rumble, and the crash monitor. The game's settings, saves and logs are in
    `Android/data/com.arkhamasylumrecomp.port/files/userdata` (`arkhamasylum.log`).
+
+## Steam (optional)
+
+The port runs without a Steam account. If you sign in on the launcher's **Game** page, you also get:
+
+- **Steam Cloud saves.** Before the game starts, the launcher fetches newer saves; after you quit, it sends yours. If saves
+  changed both on this device and in Steam Cloud, it asks which to go on with and keeps a copy of the others.
+- **Download from Steam.** Instead of copying the game from a PC, the launcher can download it (about 8 GB) to
+  `/sdcard/ArkhamAsylum/game` or a folder you choose. It waits for Wi-Fi unless you allow mobile data, and can be paused.
+- **Your Steam name** in the game instead of "Player".
+
+Your Steam account must own the game; a copy lent through Steam Families does not count.
+
+**Signing in.** Choose **Sign in to Steam…** and scan the QR code with the Steam app on another phone or tablet, under
+Steam Guard. The launcher never asks for your account name or password. The sign-in is stored encrypted on the device until
+you sign out.
+
+**Good to know.** Quit the game from its own menu: some devices stop the whole app when you swipe it away, and the saves are
+then sent the next time you open the launcher. Copies of replaced saves are in `SteamCloud.backup` and
+`SteamCloud.conflicts`, beside the `SteamCloud` folder in `userdata`. Steam achievements are not supported.
+
+This is not affiliated with or endorsed by Valve.
 
 ## Repository layout
 
